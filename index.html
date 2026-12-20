@@ -24,7 +24,7 @@
     </script>
     
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, interactive-widget=resizes-content">
     <meta name="theme-color" content="#ffffff">
     
     <!-- Algorithmic Blessing: SEO & Metadata -->
@@ -483,19 +483,19 @@
     </main>
 
     <!-- Live AI Chat Drawer -->
-    <div id="chat-widget-modal" class="hidden fixed bottom-24 left-4 right-4 sm:left-4 sm:right-auto sm:w-[400px] h-[70vh] max-h-[560px] bg-white rounded-3xl shadow-2xl border border-slate-200 z-[110] flex flex-col overflow-hidden" role="dialog" aria-label="Michie Auto Live Chat">
+    <div id="chat-widget-modal" class="hidden fixed bottom-24 left-3 right-3 sm:left-4 sm:right-auto sm:w-[400px] h-[62dvh] sm:h-[70dvh] max-h-[calc(100dvh-7rem)] sm:max-h-[560px] bg-white rounded-3xl shadow-2xl border border-slate-200 z-[110] flex flex-col overflow-hidden" role="dialog" aria-label="Michie Auto Live Chat">
         <!-- Header -->
-        <div class="bg-gradient-ai text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div class="bg-gradient-ai text-white px-4 py-3 sm:px-5 sm:py-4 flex items-center justify-between shrink-0">
             <div class="flex items-center gap-3">
-                <div class="relative flex h-10 w-10 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm font-black text-lg">
+                <div class="relative flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full bg-white/15 backdrop-blur-sm font-black text-base sm:text-lg">
                     S
-                    <span class="absolute bottom-0 right-0 flex h-3 w-3">
+                    <span class="absolute bottom-0 right-0 flex h-2.5 w-2.5 sm:h-3 sm:w-3">
                         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                        <span class="relative inline-flex rounded-full h-3 w-3 bg-green-500 border-2 border-white"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-green-500 border-2 border-white"></span>
                     </span>
                 </div>
                 <div>
-                    <div class="font-bold text-base leading-tight">Sarah • Michie Auto AI</div>
+                    <div class="font-bold text-sm sm:text-base leading-tight">Sarah • Michie Auto AI</div>
                     <div class="text-xs text-blue-100 flex items-center gap-1.5">
                         <span class="inline-block h-1.5 w-1.5 rounded-full bg-green-400"></span>
                         Online • Replies instantly
@@ -513,8 +513,8 @@
         </div>
 
         <!-- Messages -->
-        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50 text-sm">
-            <div id="chat-empty-state" class="bg-white border border-slate-200 rounded-2xl p-4 text-slate-700 shadow-sm space-y-3">
+        <div id="chat-messages" class="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 space-y-3 bg-slate-50 text-sm">
+            <div id="chat-empty-state" class="bg-white border border-slate-200 rounded-2xl p-3 sm:p-4 text-slate-700 shadow-sm space-y-2.5 sm:space-y-3">
                 <p class="font-medium leading-relaxed">Have a question about pricing, packages, or mobile detailing in OKC &amp; DFW? Ask Sarah below—we're online 24/7.</p>
                 <div class="flex flex-wrap gap-2">
                     <button type="button" class="chat-quick-btn text-xs font-semibold px-3 py-1.5 rounded-full bg-blue-50 text-brand-600 hover:bg-blue-100 transition-colors border border-blue-200">How does the AI quote work?</button>
@@ -534,8 +534,8 @@
         </div>
 
         <!-- Input -->
-        <form id="chat-form" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
-            <input id="chat-input" type="text" maxlength="1000" autocomplete="off" placeholder="Type your message..." class="flex-1 bg-slate-100 text-slate-900 placeholder-slate-400 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 border border-slate-200">
+        <form id="chat-form" class="p-2.5 sm:p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+            <input id="chat-input" type="text" maxlength="1000" autocomplete="off" placeholder="Type your message..." class="flex-1 bg-slate-100 text-slate-900 placeholder-slate-400 rounded-xl px-3.5 py-2 sm:px-4 sm:py-2.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 border border-slate-200">
             <button type="submit" id="chat-send-btn" class="bg-gradient-ai text-white p-2.5 rounded-xl font-bold shadow-sm hover:opacity-95 disabled:opacity-50 transition-opacity shrink-0" aria-label="Send message">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M5 12h14M12 5l7 7-7 7"></path></svg>
             </button>
@@ -543,7 +543,7 @@
     </div>
 
     <!-- Sticky Call to Action (Modernized 2026 Mobile Safe) -->
-    <div class="fixed bottom-0 left-0 w-full glass-footer z-[100] pb-[env(safe-area-inset-bottom)] pt-3 px-4 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
+    <div id="sticky-cta-footer" class="fixed bottom-0 left-0 w-full glass-footer z-[100] pb-[env(safe-area-inset-bottom)] pt-3 px-4 shadow-[0_-10px_40px_rgba(0,0,0,0.05)]">
         <div class="max-w-7xl mx-auto flex justify-between items-center gap-3 mb-3">
             
             <!-- Left Side / Live Online Chat Button -->
@@ -612,6 +612,82 @@
             const chatForm = document.getElementById('chat-form');
             const chatInput = document.getElementById('chat-input');
             const chatSendBtn = document.getElementById('chat-send-btn');
+            const stickyCtaFooter = document.getElementById('sticky-cta-footer');
+
+            let lastWindowWidth = window.innerWidth;
+            let baselineViewportHeight = window.visualViewport
+                ? window.visualViewport.height
+                : window.innerHeight;
+
+            function resetChatLayout() {
+                chatModal.style.top = '';
+                chatModal.style.height = '';
+                chatModal.style.maxHeight = '';
+                chatModal.style.bottom = '';
+                if (stickyCtaFooter) {
+                    stickyCtaFooter.classList.remove('hidden');
+                }
+            }
+
+            function syncChatViewport() {
+                if (window.innerWidth !== lastWindowWidth) {
+                    lastWindowWidth = window.innerWidth;
+                    baselineViewportHeight = window.visualViewport
+                        ? window.visualViewport.height
+                        : window.innerHeight;
+                }
+
+                if (chatModal.classList.contains('hidden') || window.innerWidth >= 640) {
+                    resetChatLayout();
+                    return;
+                }
+
+                const vv = window.visualViewport;
+                const currentHeight = vv ? vv.height : window.innerHeight;
+                const offsetTop = vv ? vv.offsetTop : 0;
+
+                if (document.activeElement !== chatInput && currentHeight > baselineViewportHeight) {
+                    baselineViewportHeight = currentHeight;
+                }
+
+                const isKeyboardOpen = currentHeight < baselineViewportHeight - 100;
+
+                if (isKeyboardOpen) {
+                    if (stickyCtaFooter) {
+                        stickyCtaFooter.classList.add('hidden');
+                    }
+                    const pad = 8;
+                    const availHeight = Math.max(220, Math.floor(currentHeight - pad * 2));
+                    chatModal.style.top = Math.max(0, Math.floor(offsetTop + pad)) + 'px';
+                    chatModal.style.height = availHeight + 'px';
+                    chatModal.style.maxHeight = availHeight + 'px';
+                    chatModal.style.bottom = 'auto';
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                } else {
+                    resetChatLayout();
+                }
+            }
+
+            if (window.visualViewport) {
+                window.visualViewport.addEventListener('resize', syncChatViewport);
+                window.visualViewport.addEventListener('scroll', syncChatViewport);
+            }
+            window.addEventListener('resize', syncChatViewport);
+            window.addEventListener('orientationchange', function () {
+                setTimeout(function () {
+                    baselineViewportHeight = window.visualViewport
+                        ? window.visualViewport.height
+                        : window.innerHeight;
+                    syncChatViewport();
+                }, 150);
+            });
+            chatInput.addEventListener('focus', function () {
+                setTimeout(syncChatViewport, 100);
+                setTimeout(syncChatViewport, 300);
+            });
+            chatInput.addEventListener('blur', function () {
+                setTimeout(syncChatViewport, 100);
+            });
 
             function getChatSessionId() {
                 const key = 'michie_chat_session_id';
@@ -701,6 +777,7 @@
             function openChat() {
                 chatModal.classList.remove('hidden');
                 loadChatHistory();
+                syncChatViewport();
                 setTimeout(function () {
                     chatInput.focus();
                     chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -708,7 +785,9 @@
             }
 
             function closeChat() {
+                chatInput.blur();
                 chatModal.classList.add('hidden');
+                resetChatLayout();
             }
 
             openChatBtn.addEventListener('click', function () {
@@ -779,4 +858,4 @@
         });
     </script>
 </body>
-    </html>
+</html>
