@@ -12,7 +12,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Michie Auto Detailing - Premium Interior Booking</title>
+    <title>Michie Auto Detailing - Premium Interior &amp; Full Detail Booking</title>
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Modern 2026 Design Tokens -->
@@ -27,8 +27,10 @@
                         brand: {
                             50: '#ecfdf5',
                             100: '#d1fae5',
+                            400: '#34d399',
                             500: '#10b981',
                             600: '#059669',
+                            700: '#047857',
                             900: '#064e3b',
                             950: '#022c22',
                         }
@@ -95,7 +97,7 @@
         #promo-timer-banner {
             display: none;
             position: fixed;
-            top: 0; /* Moved to top for modern app feel */
+            top: 0;
             left: 0;
             width: 100%;
             background: linear-gradient(90deg, #ef4444, #f97316);
@@ -126,7 +128,7 @@
             background-color: #ffffff;
             box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
         }
-        label {
+        label.field-label {
             display: block;
             font-weight: 700;
             margin-bottom: 0.5rem;
@@ -160,6 +162,19 @@
         .full-detail-unlocked.active {
             display: block;
             animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .full-detail-paid-box {
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 1px solid #6ee7b7;
+            padding: 1.15rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            display: none;
+        }
+        .full-detail-paid-box.active {
+            display: block;
+            animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         /* Hide logic for sections */
@@ -210,7 +225,7 @@
                         The ultimate<br>interior reset.
                     </h1>
                     <p class="text-slate-300 text-lg md:text-xl max-w-md font-medium leading-relaxed">
-                        Restore that fresh-off-the-lot feeling with our deep-cleaning interior detailing packages.
+                        Restore that fresh-off-the-lot feeling with our deep-cleaning interior &amp; full detailing packages.
                     </p>
                 </div>
             </div>
@@ -254,9 +269,11 @@
                 </div>
             </div>
 
+            <!-- Step 2: Package Selection -->
             <div id="package-selection-container" class="hidden animate-fade-in-up">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-6">
                     <div>
+                        <button type="button" id="back-to-vehicle-btn" class="text-sm font-bold text-slate-500 hover:text-slate-900 mb-2 inline-flex items-center gap-1 transition-colors">← Change Vehicle</button>
                         <h2 class="text-3xl font-black text-slate-900 tracking-tight">2. Select a Package</h2>
                         <p class="text-slate-500 font-medium mt-2">Guaranteed pricing based on your vehicle.</p>
                     </div>
@@ -269,13 +286,32 @@
                     </div>
                 </div>
 
+                <!-- Inside Only vs Full Detail Pricing Switcher -->
+                <div class="bg-white rounded-[1.5rem] p-4 md:p-6 shadow-glass border border-slate-200 mb-10">
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+                        <div class="text-center md:text-left">
+                            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-brand-600 bg-brand-50 px-3 py-1 rounded-full mb-1">Service Scope</span>
+                            <h3 class="text-lg font-black text-slate-900">Choose Inside Only or Inside &amp; Outside Full Detail</h3>
+                            <p id="full-detail-switcher-desc" class="text-sm text-slate-500 font-medium">Add Full Detail (+$60) for express pressure wash, microfiber dry, rims and tires cleaned.</p>
+                        </div>
+                        <div class="inline-flex p-1.5 bg-slate-100 rounded-2xl border border-slate-200 w-full md:w-auto shrink-0">
+                            <button type="button" id="toggle-inside-only" class="flex-1 md:flex-none px-5 py-3 rounded-xl font-black text-sm transition-all bg-white text-slate-900 shadow-sm">
+                                Inside Only
+                            </button>
+                            <button type="button" id="toggle-full-detail" class="flex-1 md:flex-none px-5 py-3 rounded-xl font-black text-sm transition-all text-slate-600 hover:text-slate-900">
+                                Full Detail <span id="full-detail-badge-price" class="ml-1 text-brand-600 font-extrabold">(+$60)</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- Sedan Packages -->
                 <div id="sedan-packages-display" class="grid grid-cols-1 md:grid-cols-3 gap-6 hidden">
                     <!-- Level 1 -->
                     <div class="pricing-card bg-white rounded-[2rem] p-8 shadow-glass border border-slate-100 flex flex-col hover:shadow-float transition-all">
-                        <h4 class="text-2xl font-black text-slate-900 mb-2">Interior Lvl 1</h4>
+                        <h4 class="text-2xl font-black text-slate-900 mb-2 package-card-title" data-base-title="Lvl 1">Interior Lvl 1</h4>
                         <p class="text-slate-500 font-medium mb-4">Essential Refresh</p>
-                        <p class="text-4xl font-black text-brand-600 mb-6" id="sedan-price-1" data-orig="249">$249</p>
+                        <p class="text-4xl font-black text-brand-600 mb-6" id="sedan-price-1" data-orig="240" data-vip="180">$240</p>
                         
                         <div class="full-detail-unlocked">
                             <h5 class="font-black text-yellow-900 mb-2 text-sm uppercase tracking-wider">🎉 Unlocked: Free Outside!</h5>
@@ -287,24 +323,33 @@
                             </ul>
                         </div>
 
+                        <div class="full-detail-paid-box">
+                            <h5 class="font-black text-emerald-900 mb-2 text-sm uppercase tracking-wider">🚿 Outside Full Detail (+$60)</h5>
+                            <ul class="space-y-1.5 text-sm font-semibold text-emerald-900">
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Express Pressure Wash</li>
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Microfiber Dry</li>
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Rims and Tires Cleaned</li>
+                            </ul>
+                        </div>
+
                         <div class="flex-grow">
                             <ul class="space-y-3 font-medium text-slate-600 text-sm">
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Deep vacuuming</li>
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Display & controls wipe down</li>
+                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Display &amp; controls wipe down</li>
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Interior window cleaning</li>
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Surface protectant for dash</li>
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Door jambs wipe down</li>
                             </ul>
                         </div>
-                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 1" data-package-price="249">Select Level 1</button>
+                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 1" data-package-price="240">Select Level 1</button>
                     </div>
                     
                     <!-- Level 2 (Popular) -->
                     <div class="pricing-card bg-white rounded-[2rem] p-8 shadow-float border-2 border-brand-500 flex flex-col relative md:-translate-y-4">
                         <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-500 text-white px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest shadow-glow">Most Popular</div>
-                        <h4 class="text-2xl font-black text-slate-900 mb-2 mt-2">Interior Lvl 2</h4>
-                        <p class="text-slate-500 font-medium mb-4">Deep Clean & Revive</p>
-                        <p class="text-4xl font-black text-brand-600 mb-6" id="sedan-price-2" data-orig="299">$299</p>
+                        <h4 class="text-2xl font-black text-slate-900 mb-2 mt-2 package-card-title" data-base-title="Lvl 2">Interior Lvl 2</h4>
+                        <p class="text-slate-500 font-medium mb-4">Deep Clean &amp; Revive</p>
+                        <p class="text-4xl font-black text-brand-600 mb-6" id="sedan-price-2" data-orig="280" data-vip="240">$280</p>
                         
                         <div class="full-detail-unlocked">
                             <h5 class="font-black text-yellow-900 mb-2 text-sm uppercase tracking-wider">🎉 Unlocked: Free Outside!</h5>
@@ -313,6 +358,15 @@
                                 <li class="flex gap-2"><span class="shrink-0">✅</span> Full Pressure Wash</li>
                                 <li class="flex gap-2"><span class="shrink-0">✅</span> Soft Microfiber Dry</li>
                                 <li class="flex gap-2"><span class="shrink-0">✅</span> Bug Removal</li>
+                            </ul>
+                        </div>
+
+                        <div class="full-detail-paid-box">
+                            <h5 class="font-black text-emerald-900 mb-2 text-sm uppercase tracking-wider">🚿 Outside Full Detail (+$60)</h5>
+                            <ul class="space-y-1.5 text-sm font-semibold text-emerald-900">
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Express Pressure Wash</li>
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Microfiber Dry</li>
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Rims and Tires Cleaned</li>
                             </ul>
                         </div>
 
@@ -326,14 +380,14 @@
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Odor removal treatment</li>
                             </ul>
                         </div>
-                        <button class="select-package-btn w-full mt-8 bg-brand-600 text-white font-black py-4 rounded-xl hover:bg-brand-700 shadow-lg shadow-brand-500/30 transition-all hover:-translate-y-1" data-package-type="Interior Level 2" data-package-price="299">Select Level 2</button>
+                        <button class="select-package-btn w-full mt-8 bg-brand-600 text-white font-black py-4 rounded-xl hover:bg-brand-700 shadow-lg shadow-brand-500/30 transition-all hover:-translate-y-1" data-package-type="Interior Level 2" data-package-price="280">Select Level 2</button>
                     </div>
                     
                     <!-- Level 3 -->
                     <div class="pricing-card bg-white rounded-[2rem] p-8 shadow-glass border border-slate-100 flex flex-col hover:shadow-float transition-all">
-                        <h4 class="text-2xl font-black text-slate-900 mb-2">Interior Lvl 3</h4>
+                        <h4 class="text-2xl font-black text-slate-900 mb-2 package-card-title" data-base-title="Lvl 3">Interior Lvl 3</h4>
                         <p class="text-slate-500 font-medium mb-4">Ultimate Showroom</p>
-                        <p class="text-4xl font-black text-brand-600 mb-6" id="sedan-price-3" data-orig="399">$399</p>
+                        <p class="text-4xl font-black text-brand-600 mb-6" id="sedan-price-3" data-orig="380" data-vip="340">$380</p>
 
                         <div class="full-detail-unlocked">
                             <h5 class="font-black text-yellow-900 mb-2 text-sm uppercase tracking-wider">🎉 Unlocked: Free Outside!</h5>
@@ -342,6 +396,15 @@
                                 <li class="flex gap-2"><span class="shrink-0">✅</span> Full Pressure Wash</li>
                                 <li class="flex gap-2"><span class="shrink-0">✅</span> Soft Microfiber Dry</li>
                                 <li class="flex gap-2"><span class="shrink-0">✅</span> Bug Removal</li>
+                            </ul>
+                        </div>
+
+                        <div class="full-detail-paid-box">
+                            <h5 class="font-black text-emerald-900 mb-2 text-sm uppercase tracking-wider">🚿 Outside Full Detail (+$60)</h5>
+                            <ul class="space-y-1.5 text-sm font-semibold text-emerald-900">
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Express Pressure Wash</li>
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Microfiber Dry</li>
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Rims and Tires Cleaned</li>
                             </ul>
                         </div>
 
@@ -358,7 +421,7 @@
                                 </ul>
                             </div>
                         </div>
-                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 3" data-package-price="399">Select Level 3</button>
+                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 3" data-package-price="380">Select Level 3</button>
                     </div>
                 </div>
 
@@ -366,9 +429,9 @@
                 <div id="suv-truck-packages-display" class="grid grid-cols-1 md:grid-cols-3 gap-6 hidden">
                     <!-- Level 1 -->
                     <div class="pricing-card bg-white rounded-[2rem] p-8 shadow-glass border border-slate-100 flex flex-col hover:shadow-float transition-all">
-                        <h4 class="text-2xl font-black text-slate-900 mb-2">Interior Lvl 1</h4>
+                        <h4 class="text-2xl font-black text-slate-900 mb-2 package-card-title" data-base-title="Lvl 1">Interior Lvl 1</h4>
                         <p class="text-slate-500 font-medium mb-4">Essential Refresh</p>
-                        <p class="text-4xl font-black text-brand-600 mb-6" id="suv-price-1" data-orig="299">$299</p>
+                        <p class="text-4xl font-black text-brand-600 mb-6" id="suv-price-1" data-orig="280" data-vip="240">$280</p>
                         
                         <div class="full-detail-unlocked">
                             <h5 class="font-black text-yellow-900 mb-2 text-sm uppercase tracking-wider">🎉 Unlocked: Free Outside!</h5>
@@ -380,24 +443,33 @@
                             </ul>
                         </div>
 
+                        <div class="full-detail-paid-box">
+                            <h5 class="font-black text-emerald-900 mb-2 text-sm uppercase tracking-wider">🚿 Outside Full Detail (+$60)</h5>
+                            <ul class="space-y-1.5 text-sm font-semibold text-emerald-900">
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Express Pressure Wash</li>
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Microfiber Dry</li>
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Rims and Tires Cleaned</li>
+                            </ul>
+                        </div>
+
                         <div class="flex-grow">
                             <ul class="space-y-3 font-medium text-slate-600 text-sm">
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Deep vacuuming</li>
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Display & controls wipe down</li>
+                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Display &amp; controls wipe down</li>
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Interior window cleaning</li>
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Surface protectant for dash</li>
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Door jambs wipe down</li>
                             </ul>
                         </div>
-                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 1" data-package-price="299">Select Level 1</button>
+                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 1" data-package-price="280">Select Level 1</button>
                     </div>
                     
                     <!-- Level 2 (Popular) -->
                     <div class="pricing-card bg-white rounded-[2rem] p-8 shadow-float border-2 border-brand-500 flex flex-col relative md:-translate-y-4">
                         <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-500 text-white px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest shadow-glow">Most Popular</div>
-                        <h4 class="text-2xl font-black text-slate-900 mb-2 mt-2">Interior Lvl 2</h4>
-                        <p class="text-slate-500 font-medium mb-4">Deep Clean & Revive</p>
-                        <p class="text-4xl font-black text-brand-600 mb-6" id="suv-price-2" data-orig="349">$349</p>
+                        <h4 class="text-2xl font-black text-slate-900 mb-2 mt-2 package-card-title" data-base-title="Lvl 2">Interior Lvl 2</h4>
+                        <p class="text-slate-500 font-medium mb-4">Deep Clean &amp; Revive</p>
+                        <p class="text-4xl font-black text-brand-600 mb-6" id="suv-price-2" data-orig="340" data-vip="280">$340</p>
 
                         <div class="full-detail-unlocked">
                             <h5 class="font-black text-yellow-900 mb-2 text-sm uppercase tracking-wider">🎉 Unlocked: Free Outside!</h5>
@@ -406,6 +478,15 @@
                                 <li class="flex gap-2"><span class="shrink-0">✅</span> Full Pressure Wash</li>
                                 <li class="flex gap-2"><span class="shrink-0">✅</span> Soft Microfiber Dry</li>
                                 <li class="flex gap-2"><span class="shrink-0">✅</span> Bug Removal</li>
+                            </ul>
+                        </div>
+
+                        <div class="full-detail-paid-box">
+                            <h5 class="font-black text-emerald-900 mb-2 text-sm uppercase tracking-wider">🚿 Outside Full Detail (+$60)</h5>
+                            <ul class="space-y-1.5 text-sm font-semibold text-emerald-900">
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Express Pressure Wash</li>
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Microfiber Dry</li>
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Rims and Tires Cleaned</li>
                             </ul>
                         </div>
 
@@ -419,14 +500,14 @@
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Odor removal treatment</li>
                             </ul>
                         </div>
-                        <button class="select-package-btn w-full mt-8 bg-brand-600 text-white font-black py-4 rounded-xl hover:bg-brand-700 shadow-lg shadow-brand-500/30 transition-all hover:-translate-y-1" data-package-type="Interior Level 2" data-package-price="349">Select Level 2</button>
+                        <button class="select-package-btn w-full mt-8 bg-brand-600 text-white font-black py-4 rounded-xl hover:bg-brand-700 shadow-lg shadow-brand-500/30 transition-all hover:-translate-y-1" data-package-type="Interior Level 2" data-package-price="340">Select Level 2</button>
                     </div>
                     
                     <!-- Level 3 -->
                     <div class="pricing-card bg-white rounded-[2rem] p-8 shadow-glass border border-slate-100 flex flex-col hover:shadow-float transition-all">
-                        <h4 class="text-2xl font-black text-slate-900 mb-2">Interior Lvl 3</h4>
+                        <h4 class="text-2xl font-black text-slate-900 mb-2 package-card-title" data-base-title="Lvl 3">Interior Lvl 3</h4>
                         <p class="text-slate-500 font-medium mb-4">Ultimate Showroom</p>
-                        <p class="text-4xl font-black text-brand-600 mb-6" id="suv-price-3" data-orig="449">$449</p>
+                        <p class="text-4xl font-black text-brand-600 mb-6" id="suv-price-3" data-orig="440" data-vip="380">$440</p>
 
                         <div class="full-detail-unlocked">
                             <h5 class="font-black text-yellow-900 mb-2 text-sm uppercase tracking-wider">🎉 Unlocked: Free Outside!</h5>
@@ -435,6 +516,15 @@
                                 <li class="flex gap-2"><span class="shrink-0">✅</span> Full Pressure Wash</li>
                                 <li class="flex gap-2"><span class="shrink-0">✅</span> Soft Microfiber Dry</li>
                                 <li class="flex gap-2"><span class="shrink-0">✅</span> Bug Removal</li>
+                            </ul>
+                        </div>
+
+                        <div class="full-detail-paid-box">
+                            <h5 class="font-black text-emerald-900 mb-2 text-sm uppercase tracking-wider">🚿 Outside Full Detail (+$60)</h5>
+                            <ul class="space-y-1.5 text-sm font-semibold text-emerald-900">
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Express Pressure Wash</li>
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Microfiber Dry</li>
+                                <li class="flex gap-2"><span class="shrink-0">✅</span> Rims and Tires Cleaned</li>
                             </ul>
                         </div>
 
@@ -451,13 +541,15 @@
                                 </ul>
                             </div>
                         </div>
-                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 3" data-package-price="449">Select Level 3</button>
+                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 3" data-package-price="440">Select Level 3</button>
                     </div>
                 </div>
             </div>
 
+            <!-- Step 3 & 4: Availability & Required Info (Before Upsells) -->
             <div id="booking-form-section" class="hidden animate-fade-in-up bg-white p-8 md:p-12 rounded-[2rem] shadow-glass border border-slate-100">
                 <div class="text-center mb-10">
+                    <button type="button" id="back-to-packages-btn" class="text-sm font-bold text-slate-500 hover:text-slate-900 mb-3 inline-flex items-center gap-1 transition-colors">← Change Package</button>
                     <h2 class="text-3xl font-black text-slate-900 tracking-tight">3. Check Availability</h2>
                     <p class="text-lg font-bold text-brand-600 mt-2 bg-brand-50 inline-block px-4 py-1 rounded-full">Selected: <span id="selected-package-display"></span></p>
                 </div>
@@ -465,17 +557,17 @@
                 <div class="max-w-2xl mx-auto mb-10">
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-8">
                         <div>
-                            <label for="check-zip">Service Zip Code</label>
+                            <label class="field-label" for="check-zip">Service Zip Code</label>
                             <input type="text" id="check-zip" placeholder="e.g. 73102" required maxlength="5" inputmode="numeric" class="text-center sm:text-left">
                         </div>
                         <div>
-                            <label for="booking-start-date">Search From Date</label>
+                            <label class="field-label" for="booking-start-date">Search From Date</label>
                             <input type="date" id="booking-start-date" required class="cursor-pointer text-center sm:text-left">
                         </div>
                     </div>
                     
                     <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
-                        <label class="mb-4 text-center sm:text-left">Available Times (Next 7 Days)</label>
+                        <label class="field-label mb-4 text-center sm:text-left">Available Times (Next 7 Days)</label>
                         <div id="booking-time-box" class="max-h-[400px] overflow-y-auto pr-2">
                             <div class="text-center text-slate-500 py-10 font-medium flex flex-col items-center">
                                 <div class="w-16 h-16 bg-white rounded-full shadow-sm flex items-center justify-center text-2xl mb-4 border border-slate-100">📍</div>
@@ -483,33 +575,33 @@
                             </div>
                         </div>
                         
-                        <!-- Hidden tracking inputs -->
-                        <input type="hidden" id="selected-booking-date" name="booking-date" required>
-                        <input type="hidden" id="selected-booking-time" name="booking-time" required>
+                        <input type="hidden" id="selected-booking-date" name="booking-date">
+                        <input type="hidden" id="selected-booking-time" name="booking-time">
+                        <input type="hidden" id="selected-booking-display-time" value="">
                     </div>
                 </div>
 
                 <form id="booking-form" class="space-y-8 hidden animate-fade-in max-w-2xl mx-auto border-t border-slate-200 pt-10">
                     <div class="text-center mb-8">
                         <h2 class="text-3xl font-black text-slate-900 tracking-tight">4. Your Details</h2>
-                        <p class="text-slate-500 font-medium mt-2">Almost done! Where are we heading?</p>
+                        <p class="text-slate-500 font-medium mt-2">Complete your contact and vehicle information to continue.</p>
                     </div>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                            <label for="full_name">Full Name</label>
+                            <label class="field-label" for="full_name">Full Name</label>
                             <input type="text" id="full_name" placeholder="John Doe" required>
                         </div>
                         <div>
-                            <label for="phone">Phone Number</label>
+                            <label class="field-label" for="phone">Phone Number</label>
                             <input type="tel" id="phone" placeholder="(555) 000-0000" required>
                         </div>
                         <div class="md:col-span-2">
-                            <label for="email">Email Address</label>
+                            <label class="field-label" for="email">Email Address</label>
                             <input type="email" id="email" placeholder="john@example.com" required>
                         </div>
                         <div class="md:col-span-2">
-                            <label for="address">Service Address</label>
+                            <label class="field-label" for="address">Service Address</label>
                             <input type="text" id="address" placeholder="Start typing your street address..." required>
                         </div>
                     </div>
@@ -518,11 +610,11 @@
 
                     <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div>
-                            <label for="vehicle_year">Vehicle Year</label>
+                            <label class="field-label" for="vehicle_year">Vehicle Year</label>
                             <input type="text" id="vehicle_year" placeholder="e.g., 2024" inputmode="numeric" required>
                         </div>
                         <div>
-                            <label for="vehicle_make">Vehicle Make</label>
+                            <label class="field-label" for="vehicle_make">Vehicle Make</label>
                             <select id="vehicle_make" required>
                                 <option value="">Select Make</option>
                                 <option value="Acura">Acura</option>
@@ -547,35 +639,214 @@
                             </select>
                         </div>
                         <div class="sm:col-span-2">
-                            <label for="vehicle_model">Vehicle Model</label>
+                            <label class="field-label" for="vehicle_model">Vehicle Model</label>
                             <input type="text" id="vehicle_model" placeholder="e.g., Civic" required>
                         </div>
                     </div>
                     
                     <div>
-                        <label for="additional-info">Additional Information (Optional)</label>
-                        <textarea id="additional-info" rows="3" placeholder="Specific stains, pet hair details, gated community codes, etc."></textarea>
+                        <label class="field-label" for="additional-info">Additional Information (Optional)</label>
+                        <textarea id="additional-info" rows="3" placeholder="Specific stains, gated community codes, parking instructions, etc."></textarea>
                     </div>
 
                     <input type="hidden" id="selected-package-type" name="package-type">
                     <input type="hidden" id="selected-package-price" name="package-price">
                     <input type="hidden" id="selected-vehicle-type" name="vehicle-type">
                     
-                    <button type="submit" id="final-book-appointment-btn" class="w-full bg-slate-900 text-white font-black py-5 rounded-2xl text-xl hover:bg-slate-800 hover:shadow-float transition-all hover:-translate-y-1">
-                        Secure Appointment
+                    <button type="submit" id="continue-to-upsells-btn" class="w-full bg-slate-900 text-white font-black py-5 rounded-2xl text-xl hover:bg-slate-800 hover:shadow-float transition-all hover:-translate-y-1">
+                        Continue to Upgrades &amp; Checkout →
                     </button>
                     <p id="booking-message" class="text-center font-bold text-red-500 mt-2"></p>
                 </form>
             </div>
 
+            <!-- Step 5 (Separate Page): Upsells, Vehicle Condition & Final Checkout -->
+            <div id="upsells-checkout-section" class="hidden animate-fade-in-up bg-white p-8 md:p-12 rounded-[2rem] shadow-glass border border-slate-100">
+                <div class="max-w-2xl mx-auto space-y-8">
+                    <div class="text-center">
+                        <button type="button" id="back-to-details-btn" class="text-sm font-bold text-slate-500 hover:text-slate-900 mb-3 inline-flex items-center gap-1 transition-colors">← Back to Your Details</button>
+                        <h2 class="text-3xl font-black text-slate-900 tracking-tight">5. Customize &amp; Finalize</h2>
+                        <p class="text-slate-500 font-medium mt-2">Select any optional upgrades or special vehicle condition needs before securing your slot.</p>
+                    </div>
+
+                    <!-- Appointment Summary Pill -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+                        <div>
+                            <span class="font-black text-slate-900 block" id="upsells-summary-package"></span>
+                            <span class="text-slate-600 font-medium" id="upsells-summary-vehicle"></span>
+                        </div>
+                        <div class="sm:text-right">
+                            <span class="inline-block bg-brand-50 text-brand-700 font-bold px-3 py-1 rounded-full" id="upsells-summary-datetime"></span>
+                        </div>
+                    </div>
+
+                    <!-- FULL DETAIL ONLY ADD-ONS -->
+                    <div id="full-detail-addons-section" class="hidden space-y-4 bg-emerald-50/60 p-6 rounded-2xl border border-emerald-200">
+                        <div>
+                            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full mb-2">Full Detail Upgrades</span>
+                            <h3 class="text-xl font-black text-slate-900">Enhance Your Full Detail</h3>
+                            <p class="text-sm text-slate-600 font-medium">Optional exterior and specialty upgrades available with your Full Detail package.</p>
+                        </div>
+
+                        <div class="space-y-3 pt-2">
+                            <label class="flex items-start gap-4 p-4 bg-white rounded-2xl border-2 border-slate-200 hover:border-brand-500 cursor-pointer transition-all">
+                                <input type="checkbox" class="addon-checkbox full-detail-only-addon mt-1 w-5 h-5 accent-emerald-600 rounded cursor-pointer shrink-0" data-price="100" data-label="Hand Wax" data-note="Hand Wax Required">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-black text-slate-900">Add Hand Wax</span>
+                                        <span class="font-black text-brand-600 shrink-0">+$100</span>
+                                    </div>
+                                    <p class="text-sm text-slate-500 font-medium mt-1">Hand-applied carnauba protective wax for deep showroom gloss, UV protection, and water beading.</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-4 p-4 bg-white rounded-2xl border-2 border-slate-200 hover:border-brand-500 cursor-pointer transition-all">
+                                <input type="checkbox" class="addon-checkbox full-detail-only-addon mt-1 w-5 h-5 accent-emerald-600 rounded cursor-pointer shrink-0" data-price="100" data-label="Clay Bar" data-note="Clay Bar Required">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-black text-slate-900">Add Clay Bar</span>
+                                        <span class="font-black text-brand-600 shrink-0">+$100</span>
+                                    </div>
+                                    <p class="text-sm text-slate-500 font-medium mt-1">Safely removes bonded contaminants, tree sap, rail dust, and road grime for a glass-smooth paint finish.</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-4 p-4 bg-white rounded-2xl border-2 border-slate-200 hover:border-brand-500 cursor-pointer transition-all">
+                                <input type="checkbox" class="addon-checkbox full-detail-only-addon mt-1 w-5 h-5 accent-emerald-600 rounded cursor-pointer shrink-0" data-price="100" data-label="Engine Bay Detail" data-note="Engine Bay Detail Required">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-black text-slate-900">Add Engine Bay Detail</span>
+                                        <span class="font-black text-brand-600 shrink-0">+$100</span>
+                                    </div>
+                                    <p class="text-sm text-slate-500 font-medium mt-1">Gentle degreasing, low-pressure rinse, air dry, and satin dressing on engine plastics, hoses, and covers.</p>
+                                </div>
+                            </label>
+
+                            <label class="flex items-start gap-4 p-4 bg-white rounded-2xl border-2 border-slate-200 hover:border-brand-500 cursor-pointer transition-all">
+                                <input type="checkbox" class="addon-checkbox full-detail-only-addon mt-1 w-5 h-5 accent-emerald-600 rounded cursor-pointer shrink-0" data-price="60" data-label="Car Seat Cleaning" data-note="Carseat Cleaning Required">
+                                <div class="flex-1">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <span class="font-black text-slate-900">Car Seat Cleaning</span>
+                                        <span class="font-black text-brand-600 shrink-0">+$60.00</span>
+                                    </div>
+                                    <p class="text-sm text-slate-500 font-medium mt-1">Deep sanitization, crumb extraction, and fabric-safe stain removal for child car seats.</p>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- UNIVERSAL CHECKOUT OPTIONS (SHOWN FOR ALL OPTIONS) -->
+                    <div id="universal-addons-section" class="space-y-4 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                        <div>
+                            <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-slate-700 bg-slate-200 px-3 py-1 rounded-full mb-2">Vehicle Condition</span>
+                            <h3 class="text-xl font-black text-slate-900">Condition &amp; Specialty Questions</h3>
+                            <p class="text-sm text-slate-500 font-medium">Please answer accurately so our detailer arrives with the right equipment.</p>
+                        </div>
+
+                        <!-- Pet Hair Yes/No -->
+                        <div class="p-4 bg-white rounded-2xl border-2 border-slate-200">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <span class="font-black text-slate-900 block">Pet Hair Removal Required?</span>
+                                    <span class="text-sm text-slate-500 font-medium">Heavy extraction for embedded pet hair (+$80 additional if Yes)</span>
+                                </div>
+                                <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="pet_hair_choice" value="no" class="sr-only peer" checked>
+                                        <span class="block px-4 py-2 rounded-lg text-sm font-black text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm transition-all">No</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="pet_hair_choice" value="yes" class="sr-only peer" id="pet-hair-yes-radio">
+                                        <span class="block px-4 py-2 rounded-lg text-sm font-black text-slate-600 peer-checked:bg-brand-600 peer-checked:text-white peer-checked:shadow-sm transition-all">Yes (+$80)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Biohazard Yes/No Question + Conditional Dropdown -->
+                        <div class="p-4 bg-white rounded-2xl border-2 border-slate-200">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <span class="font-black text-slate-900 block">Is there a biohazard in your vehicle?</span>
+                                    <span class="text-sm text-slate-500 font-medium">Includes vomit, urine, or poop requiring specialized sanitization.</span>
+                                </div>
+                                <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="biohazard_choice" value="no" class="sr-only peer" id="biohazard-no-radio" checked>
+                                        <span class="block px-4 py-2 rounded-lg text-sm font-black text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm transition-all">No</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="biohazard_choice" value="yes" class="sr-only peer" id="biohazard-yes-radio">
+                                        <span class="block px-4 py-2 rounded-lg text-sm font-black text-slate-600 peer-checked:bg-red-600 peer-checked:text-white peer-checked:shadow-sm transition-all">Yes</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Biohazard Dropdown (Only visible if Yes) -->
+                            <div id="biohazard-dropdown-container" class="hidden mt-4 pt-4 border-t border-slate-200 space-y-3 animate-fade-in-up">
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Select biohazard type(s) present:</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <label class="flex items-start gap-3 p-3.5 bg-slate-50 rounded-xl border-2 border-slate-200 hover:border-red-400 cursor-pointer transition-all">
+                                        <input type="checkbox" class="addon-checkbox biohazard-checkbox mt-0.5 w-5 h-5 accent-red-600 rounded cursor-pointer shrink-0" data-price="200" data-label="Vomit Cleaning" data-note="Vomit cleaning required">
+                                        <div class="flex-1">
+                                            <span class="font-black text-slate-900 block">Vomit</span>
+                                            <span class="text-xs font-bold text-red-600">+$200 additional</span>
+                                        </div>
+                                    </label>
+
+                                    <label class="flex items-start gap-3 p-3.5 bg-slate-50 rounded-xl border-2 border-slate-200 hover:border-red-400 cursor-pointer transition-all">
+                                        <input type="checkbox" class="addon-checkbox biohazard-checkbox mt-0.5 w-5 h-5 accent-red-600 rounded cursor-pointer shrink-0" data-price="60" data-label="Urine Cleaning" data-note="Urine cleaning required">
+                                        <div class="flex-1">
+                                            <span class="font-black text-slate-900 block">Urine</span>
+                                            <span class="text-xs font-bold text-red-600">+$60 additional</span>
+                                        </div>
+                                    </label>
+
+                                    <label class="flex items-start gap-3 p-3.5 bg-slate-50 rounded-xl border-2 border-slate-200 hover:border-red-400 cursor-pointer transition-all">
+                                        <input type="checkbox" class="addon-checkbox biohazard-checkbox mt-0.5 w-5 h-5 accent-red-600 rounded cursor-pointer shrink-0" data-price="200" data-label="Poop Cleaning" data-note="Poop cleaning required">
+                                        <div class="flex-1">
+                                            <span class="font-black text-slate-900 block">Poop</span>
+                                            <span class="text-xs font-bold text-red-600">+$200 additional</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Auto-included detailer notes preview -->
+                    <div id="auto-notes-preview" class="hidden p-4 bg-slate-100 rounded-xl border border-slate-200 text-xs text-slate-700 font-semibold">
+                        <span class="uppercase tracking-wider text-slate-500 block mb-1">Auto-included in detailer notes:</span>
+                        <ul id="auto-notes-list" class="list-disc list-inside space-y-0.5 text-slate-800"></ul>
+                    </div>
+
+                    <!-- Live Order Summary -->
+                    <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-float">
+                        <h3 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 mb-4">Order Summary</h3>
+                        <div id="checkout-summary-lines" class="space-y-2 text-sm font-medium border-b border-slate-700 pb-4 mb-4"></div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-lg font-bold text-slate-200">Total Due</span>
+                            <span id="checkout-total-display" class="text-3xl font-black text-brand-400">$0</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="final-book-appointment-btn" class="w-full bg-brand-600 text-white font-black py-5 rounded-2xl text-xl hover:bg-brand-700 hover:shadow-float transition-all hover:-translate-y-1">
+                        Secure Appointment
+                    </button>
+                    <p id="upsells-message" class="text-center font-bold text-red-500 mt-2"></p>
+                </div>
+            </div>
+
+            <!-- Step 6: Confirmation / Payment -->
             <div id="confirmation-section" class="hidden animate-fade-in-up max-w-xl mx-auto">
                 <div id="confirmation-message" class="bg-white border-2 border-yellow-400 p-8 rounded-[2rem] shadow-float text-center">
                     <div class="w-20 h-20 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">⚠️</div>
                     <h3 class="text-2xl font-black text-slate-900 mb-2">Action Required</h3>
-                    <p class="text-slate-600 font-medium text-lg mb-8">Payment is required immediately to secure and confirm your appointment slot.</p>
+                    <p class="text-slate-600 font-medium text-lg mb-4">Payment is required immediately to secure and confirm your appointment slot.</p>
+                    <p class="text-slate-900 font-black text-2xl mb-8">Amount Due: <span id="confirmation-total-amount" class="text-brand-600">$0</span></p>
                     
                     <button id="pay-now-button" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-black py-5 rounded-2xl text-xl shadow-glow transition-all hover:-translate-y-1">
-                        Pay & Confirm Slot
+                        Pay &amp; Confirm Slot
                     </button>
                 </div>
                 
@@ -614,6 +885,7 @@
 
         function initializeApp() {
             const API_BASE_URL = 'https://michie-detailing-backend.onrender.com';
+            const FULL_DETAIL_PRICE = 60;
             
             const elements = {
                 bookingFlowContainer: document.getElementById('booking-flow-container'),
@@ -621,15 +893,40 @@
                 selectCarBtn: document.getElementById('select-car-type'), 
                 selectTruckBtn: document.getElementById('select-truck-type'), 
                 selectSuvBtn: document.getElementById('select-suv-type'), 
+                backToVehicleBtn: document.getElementById('back-to-vehicle-btn'),
+                backToPackagesBtn: document.getElementById('back-to-packages-btn'),
+                backToDetailsBtn: document.getElementById('back-to-details-btn'),
                 packageSelectionContainer: document.getElementById('package-selection-container'),
                 sedanPackagesDisplay: document.getElementById('sedan-packages-display'), 
                 suvTruckPackagesDisplay: document.getElementById('suv-truck-packages-display'), 
+                toggleInsideOnlyBtn: document.getElementById('toggle-inside-only'),
+                toggleFullDetailBtn: document.getElementById('toggle-full-detail'),
+                fullDetailBadgePrice: document.getElementById('full-detail-badge-price'),
+                fullDetailSwitcherDesc: document.getElementById('full-detail-switcher-desc'),
                 bookingFormSection: document.getElementById('booking-form-section'),
                 bookingForm: document.getElementById('booking-form'),
+                upsellsCheckoutSection: document.getElementById('upsells-checkout-section'),
+                upsellsSummaryPackage: document.getElementById('upsells-summary-package'),
+                upsellsSummaryVehicle: document.getElementById('upsells-summary-vehicle'),
+                upsellsSummaryDatetime: document.getElementById('upsells-summary-datetime'),
                 selectedPackageDisplay: document.getElementById('selected-package-display'),
                 selectedPackageTypeInput: document.getElementById('selected-package-type'),
                 selectedPackagePriceInput: document.getElementById('selected-package-price'),
                 selectedVehicleTypeInput: document.getElementById('selected-vehicle-type'),
+                fullDetailAddonsSection: document.getElementById('full-detail-addons-section'),
+                petHairRadios: document.querySelectorAll('input[name="pet_hair_choice"]'),
+                petHairYesRadio: document.getElementById('pet-hair-yes-radio'),
+                biohazardRadios: document.querySelectorAll('input[name="biohazard_choice"]'),
+                biohazardYesRadio: document.getElementById('biohazard-yes-radio'),
+                biohazardDropdownContainer: document.getElementById('biohazard-dropdown-container'),
+                biohazardCheckboxes: document.querySelectorAll('.biohazard-checkbox'),
+                addonCheckboxes: document.querySelectorAll('.addon-checkbox'),
+                autoNotesPreview: document.getElementById('auto-notes-preview'),
+                autoNotesList: document.getElementById('auto-notes-list'),
+                checkoutSummaryLines: document.getElementById('checkout-summary-lines'),
+                checkoutTotalDisplay: document.getElementById('checkout-total-display'),
+                confirmationTotalAmount: document.getElementById('confirmation-total-amount'),
+                continueToUpsellsBtn: document.getElementById('continue-to-upsells-btn'),
                 finalBookAppointmentBtn: document.getElementById('final-book-appointment-btn'),
                 confirmationSection: document.getElementById('confirmation-section'),
                 stickyBookNowBtn: document.getElementById('sticky-book-now-btn'), 
@@ -641,7 +938,9 @@
                 bookingTimeButtonsContainer: document.getElementById('booking-time-box'), 
                 selectedBookingDateInput: document.getElementById('selected-booking-date'),
                 selectedBookingTimeInput: document.getElementById('selected-booking-time'),
+                selectedBookingDisplayTimeInput: document.getElementById('selected-booking-display-time'),
                 bookingMessage: document.getElementById('booking-message'),
+                upsellsMessage: document.getElementById('upsells-message'),
                 promoInput: document.getElementById('promo-code-input'),
                 activatePromoBtn: document.getElementById('activate-promo-btn'),
                 timerBanner: document.getElementById('promo-timer-banner'),
@@ -650,20 +949,106 @@
 
             let isVipPromoActive = false; 
             let isFullDetailPromoActive = false; 
+            let isFullDetailSelected = false;
+
+            function isFullDetailActive() {
+                return isFullDetailSelected || isFullDetailPromoActive;
+            }
+
+            function updatePricingDisplay() {
+                const extraFullDetailFee = (isFullDetailSelected && !isFullDetailPromoActive) ? FULL_DETAIL_PRICE : 0;
+                const fullDetailActive = isFullDetailActive();
+
+                if (fullDetailActive) {
+                    elements.toggleFullDetailBtn.className = 'flex-1 md:flex-none px-5 py-3 rounded-xl font-black text-sm transition-all bg-white text-slate-900 shadow-sm';
+                    elements.toggleInsideOnlyBtn.className = 'flex-1 md:flex-none px-5 py-3 rounded-xl font-black text-sm transition-all text-slate-600 hover:text-slate-900';
+                } else {
+                    elements.toggleInsideOnlyBtn.className = 'flex-1 md:flex-none px-5 py-3 rounded-xl font-black text-sm transition-all bg-white text-slate-900 shadow-sm';
+                    elements.toggleFullDetailBtn.className = 'flex-1 md:flex-none px-5 py-3 rounded-xl font-black text-sm transition-all text-slate-600 hover:text-slate-900';
+                }
+
+                if (isFullDetailPromoActive) {
+                    elements.fullDetailBadgePrice.textContent = '(FREE)';
+                    elements.fullDetailSwitcherDesc.textContent = 'Promo active: Free Full Detail exterior wash, dry, rims & tires included!';
+                } else {
+                    elements.fullDetailBadgePrice.textContent = '(+$60)';
+                    elements.fullDetailSwitcherDesc.textContent = 'Add Full Detail (+$60) for express pressure wash, microfiber dry, rims and tires cleaned.';
+                }
+
+                ['sedan', 'suv'].forEach(prefix => {
+                    [1, 2, 3].forEach(level => {
+                        const priceEl = document.getElementById(`${prefix}-price-${level}`);
+                        if (!priceEl) return;
+
+                        const origBase = parseFloat(priceEl.dataset.orig);
+                        const vipBase = parseFloat(priceEl.dataset.vip);
+                        const currentOrig = origBase + extraFullDetailFee;
+                        const currentFinal = (isVipPromoActive ? vipBase : origBase) + extraFullDetailFee;
+
+                        if (isVipPromoActive) {
+                            priceEl.innerHTML = `<span class="line-through text-slate-300 text-2xl mr-2 font-medium">$${currentOrig}</span> <span class="font-black text-brand-600">$${currentFinal}</span>`;
+                        } else {
+                            priceEl.innerHTML = `$${currentFinal}`;
+                        }
+
+                        const card = priceEl.closest('.pricing-card');
+                        const btn = card.querySelector('.select-package-btn');
+                        const titleEl = card.querySelector('.package-card-title');
+                        const paidBox = card.querySelector('.full-detail-paid-box');
+
+                        if (titleEl) {
+                            const baseTitle = titleEl.dataset.baseTitle;
+                            titleEl.textContent = fullDetailActive ? `Full Detail ${baseTitle}` : `Interior ${baseTitle}`;
+                        }
+
+                        if (paidBox) {
+                            if (isFullDetailSelected && !isFullDetailPromoActive) {
+                                paidBox.classList.add('active');
+                            } else {
+                                paidBox.classList.remove('active');
+                            }
+                        }
+
+                        if (btn) {
+                            btn.dataset.packagePrice = currentFinal;
+                            if (isFullDetailPromoActive) {
+                                btn.innerHTML = `Select Full Detail ✨`;
+                            } else if (isFullDetailSelected) {
+                                btn.innerHTML = `Select Full Detail Lvl ${level}`;
+                            } else {
+                                btn.innerHTML = `Select Level ${level}`;
+                            }
+                        }
+                    });
+                });
+            }
+
+            elements.toggleInsideOnlyBtn.addEventListener('click', () => {
+                if (isFullDetailPromoActive) return;
+                isFullDetailSelected = false;
+                updatePricingDisplay();
+            });
+
+            elements.toggleFullDetailBtn.addEventListener('click', () => {
+                isFullDetailSelected = true;
+                updatePricingDisplay();
+            });
 
             elements.activatePromoBtn.addEventListener('click', () => {
                 const code = elements.promoInput.value.trim().toLowerCase();
                 
                 if (code === 'vipclient') {
                     isVipPromoActive = true;
-                    applyVipPrices();
+                    updatePricingDisplay();
                     startPromoTimer();
                     elements.activatePromoBtn.disabled = true;
                     elements.activatePromoBtn.textContent = 'Active! ✅';
                     elements.activatePromoBtn.classList.replace('bg-slate-900', 'bg-brand-500');
                 } else if (code === 'fulldetail') {
                     isFullDetailPromoActive = true;
+                    isFullDetailSelected = true;
                     applyFullDetailUpgrade();
+                    updatePricingDisplay();
                     startPromoTimer();
                     elements.activatePromoBtn.disabled = true;
                     elements.activatePromoBtn.textContent = 'Active! ✅';
@@ -673,35 +1058,10 @@
                 }
             });
 
-            function applyVipPrices() {
-                const vipPrices = {
-                    sedan: { 1: 199, 2: 249, 3: 349 },
-                    suv: { 1: 249, 2: 299, 3: 399 } 
-                };
-
-                ['sedan', 'suv'].forEach(prefix => {
-                    [1, 2, 3].forEach(level => {
-                        const priceEl = document.getElementById(`${prefix}-price-${level}`);
-                        const orig = parseFloat(priceEl.dataset.orig);
-                        const discounted = vipPrices[prefix][level];
-                        
-                        priceEl.innerHTML = `<span class="line-through text-slate-300 text-2xl mr-2 font-medium">$${orig}</span> <span class="font-black text-brand-600">$${discounted}</span>`;
-                        const btn = priceEl.closest('.pricing-card').querySelector('.select-package-btn');
-                        if (btn) btn.dataset.packagePrice = discounted;
-                    });
-                });
-            }
-
             function applyFullDetailUpgrade() {
                 const unlockedElements = document.querySelectorAll('.full-detail-unlocked');
                 unlockedElements.forEach(el => {
                     el.classList.add('active');
-                });
-                
-                const selectButtons = document.querySelectorAll('.select-package-btn');
-                selectButtons.forEach(btn => {
-                    const currentType = btn.dataset.packageType;
-                    btn.innerHTML = `Select Full Detail ✨`;
                 });
             }
 
@@ -722,8 +1082,14 @@
             }
 
             function hideAllMajorSections() {
-                [elements.vehicleTypeSelection, elements.packageSelectionContainer, elements.bookingFormSection, elements.confirmationSection, elements.policyText]
-                    .forEach(el => el && (el.style.display = 'none'));
+                [
+                    elements.vehicleTypeSelection,
+                    elements.packageSelectionContainer,
+                    elements.bookingFormSection,
+                    elements.upsellsCheckoutSection,
+                    elements.confirmationSection,
+                    elements.policyText
+                ].forEach(el => el && (el.style.display = 'none'));
             }
 
             if (elements.stickyBookNowBtn) {
@@ -735,6 +1101,23 @@
                 });
             }
 
+            elements.backToVehicleBtn.addEventListener('click', () => {
+                hideAllMajorSections();
+                elements.vehicleTypeSelection.style.display = 'block';
+            });
+
+            elements.backToPackagesBtn.addEventListener('click', () => {
+                hideAllMajorSections();
+                elements.packageSelectionContainer.style.display = 'block';
+            });
+
+            elements.backToDetailsBtn.addEventListener('click', () => {
+                hideAllMajorSections();
+                elements.bookingFormSection.style.display = 'block';
+                elements.bookingForm.classList.remove('hidden');
+                setTimeout(() => elements.bookingFormSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+            });
+
             const handleVehicleClick = (type) => {
                 hideAllMajorSections();
                 elements.packageSelectionContainer.style.display = 'block';
@@ -742,11 +1125,122 @@
                 elements.suvTruckPackagesDisplay.style.display = type !== 'car' ? 'grid' : 'none';
                 elements.selectedVehicleTypeInput.value = type.charAt(0).toUpperCase() + type.slice(1);
                 elements.stickyBookNowFooter.style.display = 'none';
+                updatePricingDisplay();
             };
 
             [elements.selectCarBtn, elements.selectTruckBtn, elements.selectSuvBtn].forEach((btn, i) => {
                 const types = ['car', 'truck', 'suv'];
                 btn.addEventListener('click', () => handleVehicleClick(types[i]));
+            });
+
+            // Biohazard Yes / No conditional dropdown handler
+            function handleBiohazardToggle() {
+                if (elements.biohazardYesRadio && elements.biohazardYesRadio.checked) {
+                    elements.biohazardDropdownContainer.classList.remove('hidden');
+                } else {
+                    elements.biohazardDropdownContainer.classList.add('hidden');
+                    // Skip completely if No: uncheck any biohazard items
+                    elements.biohazardCheckboxes.forEach(cb => {
+                        cb.checked = false;
+                    });
+                }
+                elements.upsellsMessage.textContent = '';
+                updateCheckoutSummary();
+            }
+
+            elements.biohazardRadios.forEach(radio => {
+                radio.addEventListener('change', handleBiohazardToggle);
+            });
+
+            function getSelectedAddonsState() {
+                const selectedAddons = [];
+                const requiredNotes = [];
+                let addonsTotal = 0;
+
+                elements.addonCheckboxes.forEach(cb => {
+                    if (cb.classList.contains('full-detail-only-addon') && !isFullDetailActive()) {
+                        return;
+                    }
+                    if (cb.classList.contains('biohazard-checkbox') && !(elements.biohazardYesRadio && elements.biohazardYesRadio.checked)) {
+                        return;
+                    }
+                    if (cb.checked) {
+                        const price = parseFloat(cb.dataset.price) || 0;
+                        addonsTotal += price;
+                        selectedAddons.push({ label: cb.dataset.label, price });
+                        if (cb.dataset.note) {
+                            requiredNotes.push(cb.dataset.note);
+                        }
+                    }
+                });
+
+                if (elements.petHairYesRadio && elements.petHairYesRadio.checked) {
+                    addonsTotal += 80;
+                    selectedAddons.push({ label: 'Pet Hair Removal', price: 80 });
+                    requiredNotes.push('Pet Hair Removal Required');
+                }
+
+                return { selectedAddons, requiredNotes, addonsTotal };
+            }
+
+            function updateCheckoutSummary() {
+                const basePackagePrice = parseFloat(elements.selectedPackagePriceInput.value) || 0;
+                const packageName = elements.selectedPackageDisplay.textContent || 'Selected Package';
+                const vehicleType = elements.selectedVehicleTypeInput.value || '';
+                const { selectedAddons, requiredNotes, addonsTotal } = getSelectedAddonsState();
+                const totalAmount = basePackagePrice + addonsTotal;
+
+                let linesHtml = `
+                    <div class="flex justify-between items-center text-white font-bold">
+                        <span>${packageName} (${vehicleType})</span>
+                        <span>$${basePackagePrice}</span>
+                    </div>
+                `;
+
+                selectedAddons.forEach(addon => {
+                    linesHtml += `
+                        <div class="flex justify-between items-center text-slate-300">
+                            <span>+ ${addon.label}</span>
+                            <span>$${addon.price}</span>
+                        </div>
+                    `;
+                });
+
+                elements.checkoutSummaryLines.innerHTML = linesHtml;
+                elements.checkoutTotalDisplay.textContent = `$${totalAmount}`;
+                elements.finalBookAppointmentBtn.innerHTML = `Secure Appointment • $${totalAmount}`;
+
+                if (requiredNotes.length > 0) {
+                    elements.autoNotesPreview.classList.remove('hidden');
+                    elements.autoNotesList.innerHTML = requiredNotes.map(note => `<li>${note}</li>`).join('');
+                } else {
+                    elements.autoNotesPreview.classList.add('hidden');
+                    elements.autoNotesList.innerHTML = '';
+                }
+
+                return { totalAmount, requiredNotes };
+            }
+
+            function configureAddonsVisibilityForPackage() {
+                if (isFullDetailActive()) {
+                    elements.fullDetailAddonsSection.classList.remove('hidden');
+                } else {
+                    elements.fullDetailAddonsSection.classList.add('hidden');
+                    document.querySelectorAll('.full-detail-only-addon').forEach(cb => {
+                        cb.checked = false;
+                    });
+                }
+                updateCheckoutSummary();
+            }
+
+            elements.addonCheckboxes.forEach(cb => {
+                cb.addEventListener('change', () => {
+                    elements.upsellsMessage.textContent = '';
+                    updateCheckoutSummary();
+                });
+            });
+            elements.petHairRadios.forEach(radio => {
+                radio.addEventListener('change', updateCheckoutSummary);
             });
 
             async function sendSmsNotification(bookingDetails, paymentLink) {
@@ -765,37 +1259,9 @@
                 }
             }
 
-            function getPaymentLink(basePackageType, vehicleType, isVipPromo) {
-                if (isVipPromo) {
-                    if (vehicleType === 'Car') {
-                        if (basePackageType === "Interior Level 1") return "https://pay.michieauto.com/vipsinterior26";
-                        if (basePackageType === "Interior Level 2") return "https://pay.michieauto.com/vipsinteriorlvl2s";
-                        if (basePackageType === "Interior Level 3") return "https://pay.michieauto.com/vipsinteriorlvl3s";
-                    } else if (vehicleType === 'Truck') {
-                        if (basePackageType === "Interior Level 1") return "https://pay.michieauto.com/vipsinteriorlvl1truck";
-                        if (basePackageType === "Interior Level 2") return "https://pay.michieauto.com/vipsinteriorlvl2truck";
-                        if (basePackageType === "Interior Level 3") return "https://pay.michieauto.com/vipsinteriorlvl3truck";
-                    } else { 
-                        if (basePackageType === "Interior Level 1") return "https://pay.michieauto.com/vipsinteriorlvl1suv";
-                        if (basePackageType === "Interior Level 2") return "https://pay.michieauto.com/vipsinteriorlvl2suv";
-                        if (basePackageType === "Interior Level 3") return "https://pay.michieauto.com/vipsinteriorlvl3suv";
-                    }
-                } else {
-                    if (vehicleType === 'Car') {
-                        if (basePackageType === "Interior Level 1") return "https://pay.michieauto.com/springinteriorlvl1s";
-                        if (basePackageType === "Interior Level 2") return "https://pay.michieauto.com/springinteriorlvl2s";
-                        if (basePackageType === "Interior Level 3") return "https://pay.michieauto.com/springinteriorlvl3s";
-                    } else if (vehicleType === 'Truck') {
-                        if (basePackageType === "Interior Level 1") return "https://pay.michieauto.com/springinteriorlvl1truck";
-                        if (basePackageType === "Interior Level 2") return "https://pay.michieauto.com/springinteriorlvl2truck";
-                        if (basePackageType === "Interior Level 3") return "https://pay.michieauto.com/springinteriorlvl3truck";
-                    } else { 
-                        if (basePackageType === "Interior Level 1") return "https://pay.michieauto.com/springinteriorlvl1suv";
-                        if (basePackageType === "Interior Level 2") return "https://pay.michieauto.com/springinteriorlvl2suv";
-                        if (basePackageType === "Interior Level 3") return "https://pay.michieauto.com/springinteriorlvl3suv";
-                    }
-                }
-                return "https://pay.michieauto.com/deposit";
+            function getDynamicPaymentLink(totalAmount) {
+                const formattedAmount = Number.isInteger(totalAmount) ? totalAmount : totalAmount.toFixed(2);
+                return `https://pay.michieauto.com/pay-${formattedAmount}`;
             }
 
             function addDays(dateStr, days) {
@@ -863,7 +1329,6 @@
                                 
                                 const btn = document.createElement('button');
                                 btn.type = 'button';
-                                // Updated to modern pill shape and brand colors
                                 btn.className = 'slot-btn px-5 py-2.5 bg-white border border-slate-200 rounded-full font-bold text-slate-600 hover:border-brand-500 hover:text-brand-600 hover:shadow-sm transition-all';
                                 btn.textContent = displayTime;
                                 
@@ -877,6 +1342,8 @@
                                     
                                     hiddenDateInput.value = data.date;
                                     hiddenTimeInput.value = slot.time;
+                                    elements.selectedBookingDisplayTimeInput.value = `${dateDisplay} at ${displayTime}`;
+                                    elements.bookingMessage.textContent = '';
                                     
                                     formToReveal.classList.remove('hidden');
                                     setTimeout(() => formToReveal.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
@@ -923,6 +1390,7 @@
                 if (e.target.value.length === 5 && elements.bookingStartDateInput.value) {
                     elements.selectedBookingDateInput.value = '';
                     elements.selectedBookingTimeInput.value = '';
+                    elements.selectedBookingDisplayTimeInput.value = '';
                     elements.bookingForm.classList.add('hidden');
                     renderMultiDayTimeButtons(
                         elements.bookingTimeButtonsContainer, 
@@ -938,6 +1406,7 @@
             elements.bookingStartDateInput.addEventListener('change', (e) => {
                 elements.selectedBookingDateInput.value = '';
                 elements.selectedBookingTimeInput.value = '';
+                elements.selectedBookingDisplayTimeInput.value = '';
                 elements.bookingForm.classList.add('hidden');
                 
                 if (elements.checkZipInput.value.length === 5) {
@@ -957,7 +1426,7 @@
                 if (btn) {
                     let displayType = btn.dataset.packageType;
                     
-                    if (isFullDetailPromoActive) {
+                    if (isFullDetailActive()) {
                         displayType = displayType.replace("Interior", "Full Detail");
                     }
                     
@@ -979,6 +1448,7 @@
                     elements.bookingStartDateInput.value = todayStr;
                     elements.selectedBookingDateInput.value = '';
                     elements.selectedBookingTimeInput.value = ''; 
+                    elements.selectedBookingDisplayTimeInput.value = '';
                     
                     if (elements.checkZipInput.value.length === 5) {
                         renderMultiDayTimeButtons(
@@ -997,23 +1467,83 @@
                 }
             });
 
-            async function handleBooking(e, endpoint, messageEl, selectedDateInputId, selectedTimeInputId) { 
+            // Step 3 -> Step 5 (Separate Upsells Page): Require appointment time & all info first
+            elements.bookingForm.addEventListener('submit', (e) => {
                 e.preventDefault();
+                elements.bookingMessage.textContent = '';
+
+                if (!elements.checkZipInput.value || elements.checkZipInput.value.length < 5) {
+                    elements.bookingMessage.textContent = 'Please enter a valid 5-digit service zip code.';
+                    elements.checkZipInput.focus();
+                    return;
+                }
+
+                if (!elements.selectedBookingDateInput.value || !elements.selectedBookingTimeInput.value) {
+                    elements.bookingMessage.textContent = 'Please select an available appointment date and time first.';
+                    return;
+                }
+
+                if (!elements.bookingForm.checkValidity()) {
+                    elements.bookingForm.reportValidity();
+                    return;
+                }
+
+                // Populate appointment header on the Upsells page
+                const year = document.getElementById('vehicle_year').value.trim();
+                const make = document.getElementById('vehicle_make').value.trim();
+                const model = document.getElementById('vehicle_model').value.trim();
+                const name = document.getElementById('full_name').value.trim();
+
+                elements.upsellsSummaryPackage.textContent = `${elements.selectedPackageDisplay.textContent} (${elements.selectedVehicleTypeInput.value})`;
+                elements.upsellsSummaryVehicle.textContent = `${name} · ${year} ${make} ${model}`;
+                elements.upsellsSummaryDatetime.textContent = elements.selectedBookingDisplayTimeInput.value || `${elements.selectedBookingDateInput.value} ${elements.selectedBookingTimeInput.value}`;
+
+                // Show separate Upsells & Checkout page
+                hideAllMajorSections();
+                elements.upsellsCheckoutSection.style.display = 'block';
+                configureAddonsVisibilityForPackage();
+                handleBiohazardToggle();
+                setTimeout(() => elements.upsellsCheckoutSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+            });
+
+            // Final Booking Submission from the Upsells Page
+            async function submitFinalBooking() {
+                elements.upsellsMessage.textContent = '';
+
+                // Ensure at least one biohazard type is selected if user answered Yes
+                if (elements.biohazardYesRadio && elements.biohazardYesRadio.checked) {
+                    const anyBiohazardChecked = Array.from(elements.biohazardCheckboxes).some(cb => cb.checked);
+                    if (!anyBiohazardChecked) {
+                        elements.upsellsMessage.textContent = 'Please select the biohazard type(s) present, or choose "No" above.';
+                        return;
+                    }
+                }
+
                 const submitButton = elements.finalBookAppointmentBtn;
                 submitButton.disabled = true;
                 const origText = submitButton.innerHTML;
                 submitButton.innerHTML = `<span class="inline-block animate-pulse">Securing slot...</span>`;
 
                 try {
-                    const packagePrice = document.getElementById('selected-package-price').value;
                     const basePackageType = document.getElementById('selected-package-type').value; 
-                    
                     let payloadPackageType = basePackageType;
-                    if (isFullDetailPromoActive) {
+                    if (isFullDetailActive()) {
                         payloadPackageType = basePackageType.replace("Interior", "Full Detail");
                     }
 
-                    const contractorPayAmount = parseFloat(packagePrice) * 0.25;
+                    const { totalAmount, requiredNotes } = updateCheckoutSummary();
+                    const userAdditionalInfo = document.getElementById('additional-info').value.trim();
+
+                    const notesParts = [...requiredNotes];
+                    if (isFullDetailActive()) {
+                        notesParts.unshift('Full Detail Inside & Outside Required');
+                    }
+                    if (userAdditionalInfo) {
+                        notesParts.push(userAdditionalInfo);
+                    }
+                    const combinedJobNotes = notesParts.join('\n');
+
+                    const contractorPayAmount = totalAmount * 0.25;
                     
                     const payload = {
                         full_name: document.getElementById('full_name').value,
@@ -1024,45 +1554,47 @@
                         vehicle_year: document.getElementById('vehicle_year').value,
                         vehicle_make: document.getElementById('vehicle_make').value,
                         vehicle_model: document.getElementById('vehicle_model').value,
-                        date: document.getElementById(selectedDateInputId).value,
-                        time: document.getElementById(selectedTimeInputId).value,
+                        date: elements.selectedBookingDateInput.value,
+                        time: elements.selectedBookingTimeInput.value,
                         package_type: payloadPackageType,
-                        package_price: packagePrice,
+                        package_price: totalAmount.toString(),
                         vehicle_type: document.getElementById('selected-vehicle-type').value,
-                        job_notes: document.getElementById('additional-info').value,
+                        job_notes: combinedJobNotes,
                         ai_notes: '',
                         before_photos: [],
                         contractor_pay: `$${contractorPayAmount.toFixed(2)} + TIPS`,
                         deal_name: `${payloadPackageType} - ${document.getElementById('vehicle_make').value}`
                     };
 
-                    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                    const response = await fetch(`${API_BASE_URL}/public/appointment`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
                     });
 
                     if (response.ok) {
-                        const paymentLink = getPaymentLink(basePackageType, payload.vehicle_type, isVipPromoActive);
+                        const paymentLink = getDynamicPaymentLink(totalAmount);
                         sendSmsNotification(payload, paymentLink);
 
                         hideAllMajorSections();
+                        elements.confirmationTotalAmount.textContent = `$${totalAmount}`;
                         elements.confirmationSection.style.display = 'block';
                         elements.policyText.style.display = 'block';
                         elements.payNowButton.onclick = () => window.open(paymentLink, '_blank');
+                        setTimeout(() => elements.confirmationSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
                     } else {
-                        messageEl.textContent = 'Booking failed. Please try again.';
+                        elements.upsellsMessage.textContent = 'Booking failed. Please try again.';
                         submitButton.disabled = false;
                         submitButton.innerHTML = origText;
                     }
                 } catch (error) {
-                    messageEl.textContent = 'Network error. Please try again.';
+                    elements.upsellsMessage.textContent = 'Network error. Please try again.';
                     submitButton.disabled = false;
                     submitButton.innerHTML = origText;
                 }
             }
 
-            elements.bookingForm.addEventListener('submit', (e) => handleBooking(e, '/public/appointment', elements.bookingMessage, 'selected-booking-date', 'selected-booking-time'));
+            elements.finalBookAppointmentBtn.addEventListener('click', submitFinalBooking);
         }
         document.addEventListener('DOMContentLoaded', initializeApp);
     </script>
