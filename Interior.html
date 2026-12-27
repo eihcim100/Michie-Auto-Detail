@@ -12,7 +12,7 @@
 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Michie Auto Detailing - Premium Interior & Full Detail Booking</title>
+    <title>Michie Auto Detailing - Premium Interior &amp; Full Detail Booking</title>
     <script src="https://cdn.tailwindcss.com"></script>
     
     <!-- Modern 2026 Design Tokens -->
@@ -546,7 +546,7 @@
                 </div>
             </div>
 
-            <!-- Step 3 & 4: Availability & Checkout Form -->
+            <!-- Step 3 & 4: Availability & Required Info (Before Upsells) -->
             <div id="booking-form-section" class="hidden animate-fade-in-up bg-white p-8 md:p-12 rounded-[2rem] shadow-glass border border-slate-100">
                 <div class="text-center mb-10">
                     <button type="button" id="back-to-packages-btn" class="text-sm font-bold text-slate-500 hover:text-slate-900 mb-3 inline-flex items-center gap-1 transition-colors">← Change Package</button>
@@ -575,15 +575,16 @@
                             </div>
                         </div>
                         
-                        <input type="hidden" id="selected-booking-date" name="booking-date" required>
-                        <input type="hidden" id="selected-booking-time" name="booking-time" required>
+                        <input type="hidden" id="selected-booking-date" name="booking-date">
+                        <input type="hidden" id="selected-booking-time" name="booking-time">
+                        <input type="hidden" id="selected-booking-display-time" value="">
                     </div>
                 </div>
 
                 <form id="booking-form" class="space-y-8 hidden animate-fade-in max-w-2xl mx-auto border-t border-slate-200 pt-10">
                     <div class="text-center mb-8">
-                        <h2 class="text-3xl font-black text-slate-900 tracking-tight">4. Your Details &amp; Checkout</h2>
-                        <p class="text-slate-500 font-medium mt-2">Almost done! Customize your detail and tell us where we're heading.</p>
+                        <h2 class="text-3xl font-black text-slate-900 tracking-tight">4. Your Details</h2>
+                        <p class="text-slate-500 font-medium mt-2">Complete your contact and vehicle information to continue.</p>
                     </div>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -640,6 +641,42 @@
                         <div class="sm:col-span-2">
                             <label class="field-label" for="vehicle_model">Vehicle Model</label>
                             <input type="text" id="vehicle_model" placeholder="e.g., Civic" required>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="field-label" for="additional-info">Additional Information (Optional)</label>
+                        <textarea id="additional-info" rows="3" placeholder="Specific stains, gated community codes, parking instructions, etc."></textarea>
+                    </div>
+
+                    <input type="hidden" id="selected-package-type" name="package-type">
+                    <input type="hidden" id="selected-package-price" name="package-price">
+                    <input type="hidden" id="selected-vehicle-type" name="vehicle-type">
+                    
+                    <button type="submit" id="continue-to-upsells-btn" class="w-full bg-slate-900 text-white font-black py-5 rounded-2xl text-xl hover:bg-slate-800 hover:shadow-float transition-all hover:-translate-y-1">
+                        Continue to Upgrades &amp; Checkout →
+                    </button>
+                    <p id="booking-message" class="text-center font-bold text-red-500 mt-2"></p>
+                </form>
+            </div>
+
+            <!-- Step 5 (Separate Page): Upsells, Vehicle Condition & Final Checkout -->
+            <div id="upsells-checkout-section" class="hidden animate-fade-in-up bg-white p-8 md:p-12 rounded-[2rem] shadow-glass border border-slate-100">
+                <div class="max-w-2xl mx-auto space-y-8">
+                    <div class="text-center">
+                        <button type="button" id="back-to-details-btn" class="text-sm font-bold text-slate-500 hover:text-slate-900 mb-3 inline-flex items-center gap-1 transition-colors">← Back to Your Details</button>
+                        <h2 class="text-3xl font-black text-slate-900 tracking-tight">5. Customize &amp; Finalize</h2>
+                        <p class="text-slate-500 font-medium mt-2">Select any optional upgrades or special vehicle condition needs before securing your slot.</p>
+                    </div>
+
+                    <!-- Appointment Summary Pill -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm">
+                        <div>
+                            <span class="font-black text-slate-900 block" id="upsells-summary-package"></span>
+                            <span class="text-slate-600 font-medium" id="upsells-summary-vehicle"></span>
+                        </div>
+                        <div class="sm:text-right">
+                            <span class="inline-block bg-brand-50 text-brand-700 font-bold px-3 py-1 rounded-full" id="upsells-summary-datetime"></span>
                         </div>
                     </div>
 
@@ -702,8 +739,8 @@
                     <div id="universal-addons-section" class="space-y-4 bg-slate-50 p-6 rounded-2xl border border-slate-200">
                         <div>
                             <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-slate-700 bg-slate-200 px-3 py-1 rounded-full mb-2">Vehicle Condition</span>
-                            <h3 class="text-xl font-black text-slate-900">Special Condition &amp; Bio-Clean Options</h3>
-                            <p class="text-sm text-slate-500 font-medium">Please indicate if any of the following apply so our detailer brings the proper equipment.</p>
+                            <h3 class="text-xl font-black text-slate-900">Condition &amp; Specialty Questions</h3>
+                            <p class="text-sm text-slate-500 font-medium">Please answer accurately so our detailer arrives with the right equipment.</p>
                         </div>
 
                         <!-- Pet Hair Yes/No -->
@@ -726,41 +763,61 @@
                             </div>
                         </div>
 
-                        <!-- Vomit, Urine, Poop -->
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                            <label class="flex items-start gap-3 p-4 bg-white rounded-2xl border-2 border-slate-200 hover:border-brand-500 cursor-pointer transition-all">
-                                <input type="checkbox" class="addon-checkbox mt-1 w-5 h-5 accent-emerald-600 rounded cursor-pointer shrink-0" data-price="200" data-label="Vomit Cleaning" data-note="Vomit cleaning required">
-                                <div class="flex-1">
-                                    <span class="font-black text-slate-900 block">Vomit</span>
-                                    <span class="text-sm font-bold text-brand-600">+$200 additional</span>
+                        <!-- Biohazard Yes/No Question + Conditional Dropdown -->
+                        <div class="p-4 bg-white rounded-2xl border-2 border-slate-200">
+                            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <span class="font-black text-slate-900 block">Is there a biohazard in your vehicle?</span>
+                                    <span class="text-sm text-slate-500 font-medium">Includes vomit, urine, or poop requiring specialized sanitization.</span>
                                 </div>
-                            </label>
+                                <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="biohazard_choice" value="no" class="sr-only peer" id="biohazard-no-radio" checked>
+                                        <span class="block px-4 py-2 rounded-lg text-sm font-black text-slate-600 peer-checked:bg-white peer-checked:text-slate-900 peer-checked:shadow-sm transition-all">No</span>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="biohazard_choice" value="yes" class="sr-only peer" id="biohazard-yes-radio">
+                                        <span class="block px-4 py-2 rounded-lg text-sm font-black text-slate-600 peer-checked:bg-red-600 peer-checked:text-white peer-checked:shadow-sm transition-all">Yes</span>
+                                    </label>
+                                </div>
+                            </div>
 
-                            <label class="flex items-start gap-3 p-4 bg-white rounded-2xl border-2 border-slate-200 hover:border-brand-500 cursor-pointer transition-all">
-                                <input type="checkbox" class="addon-checkbox mt-1 w-5 h-5 accent-emerald-600 rounded cursor-pointer shrink-0" data-price="60" data-label="Urine Cleaning" data-note="Urine cleaning required">
-                                <div class="flex-1">
-                                    <span class="font-black text-slate-900 block">Urine</span>
-                                    <span class="text-sm font-bold text-brand-600">+$60 additional</span>
-                                </div>
-                            </label>
+                            <!-- Biohazard Dropdown (Only visible if Yes) -->
+                            <div id="biohazard-dropdown-container" class="hidden mt-4 pt-4 border-t border-slate-200 space-y-3 animate-fade-in-up">
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Select biohazard type(s) present:</p>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <label class="flex items-start gap-3 p-3.5 bg-slate-50 rounded-xl border-2 border-slate-200 hover:border-red-400 cursor-pointer transition-all">
+                                        <input type="checkbox" class="addon-checkbox biohazard-checkbox mt-0.5 w-5 h-5 accent-red-600 rounded cursor-pointer shrink-0" data-price="200" data-label="Vomit Cleaning" data-note="Vomit cleaning required">
+                                        <div class="flex-1">
+                                            <span class="font-black text-slate-900 block">Vomit</span>
+                                            <span class="text-xs font-bold text-red-600">+$200 additional</span>
+                                        </div>
+                                    </label>
 
-                            <label class="flex items-start gap-3 p-4 bg-white rounded-2xl border-2 border-slate-200 hover:border-brand-500 cursor-pointer transition-all">
-                                <input type="checkbox" class="addon-checkbox mt-1 w-5 h-5 accent-emerald-600 rounded cursor-pointer shrink-0" data-price="200" data-label="Poop Cleaning" data-note="Poop cleaning required">
-                                <div class="flex-1">
-                                    <span class="font-black text-slate-900 block">Poop</span>
-                                    <span class="text-sm font-bold text-brand-600">+$200 additional</span>
+                                    <label class="flex items-start gap-3 p-3.5 bg-slate-50 rounded-xl border-2 border-slate-200 hover:border-red-400 cursor-pointer transition-all">
+                                        <input type="checkbox" class="addon-checkbox biohazard-checkbox mt-0.5 w-5 h-5 accent-red-600 rounded cursor-pointer shrink-0" data-price="60" data-label="Urine Cleaning" data-note="Urine cleaning required">
+                                        <div class="flex-1">
+                                            <span class="font-black text-slate-900 block">Urine</span>
+                                            <span class="text-xs font-bold text-red-600">+$60 additional</span>
+                                        </div>
+                                    </label>
+
+                                    <label class="flex items-start gap-3 p-3.5 bg-slate-50 rounded-xl border-2 border-slate-200 hover:border-red-400 cursor-pointer transition-all">
+                                        <input type="checkbox" class="addon-checkbox biohazard-checkbox mt-0.5 w-5 h-5 accent-red-600 rounded cursor-pointer shrink-0" data-price="200" data-label="Poop Cleaning" data-note="Poop cleaning required">
+                                        <div class="flex-1">
+                                            <span class="font-black text-slate-900 block">Poop</span>
+                                            <span class="text-xs font-bold text-red-600">+$200 additional</span>
+                                        </div>
+                                    </label>
                                 </div>
-                            </label>
+                            </div>
                         </div>
                     </div>
-                    
-                    <div>
-                        <label class="field-label" for="additional-info">Additional Information (Optional)</label>
-                        <textarea id="additional-info" rows="3" placeholder="Specific stains, gated community codes, parking instructions, etc."></textarea>
-                        <div id="auto-notes-preview" class="hidden mt-3 p-3.5 bg-slate-100 rounded-xl border border-slate-200 text-xs text-slate-700 font-semibold">
-                            <span class="uppercase tracking-wider text-slate-500 block mb-1">Auto-included in detailer notes:</span>
-                            <ul id="auto-notes-list" class="list-disc list-inside space-y-0.5 text-slate-800"></ul>
-                        </div>
+
+                    <!-- Auto-included detailer notes preview -->
+                    <div id="auto-notes-preview" class="hidden p-4 bg-slate-100 rounded-xl border border-slate-200 text-xs text-slate-700 font-semibold">
+                        <span class="uppercase tracking-wider text-slate-500 block mb-1">Auto-included in detailer notes:</span>
+                        <ul id="auto-notes-list" class="list-disc list-inside space-y-0.5 text-slate-800"></ul>
                     </div>
 
                     <!-- Live Order Summary -->
@@ -773,18 +830,14 @@
                         </div>
                     </div>
 
-                    <input type="hidden" id="selected-package-type" name="package-type">
-                    <input type="hidden" id="selected-package-price" name="package-price">
-                    <input type="hidden" id="selected-vehicle-type" name="vehicle-type">
-                    
-                    <button type="submit" id="final-book-appointment-btn" class="w-full bg-brand-600 text-white font-black py-5 rounded-2xl text-xl hover:bg-brand-700 hover:shadow-float transition-all hover:-translate-y-1">
+                    <button type="button" id="final-book-appointment-btn" class="w-full bg-brand-600 text-white font-black py-5 rounded-2xl text-xl hover:bg-brand-700 hover:shadow-float transition-all hover:-translate-y-1">
                         Secure Appointment
                     </button>
-                    <p id="booking-message" class="text-center font-bold text-red-500 mt-2"></p>
-                </form>
+                    <p id="upsells-message" class="text-center font-bold text-red-500 mt-2"></p>
+                </div>
             </div>
 
-            <!-- Step 5: Confirmation / Payment -->
+            <!-- Step 6: Confirmation / Payment -->
             <div id="confirmation-section" class="hidden animate-fade-in-up max-w-xl mx-auto">
                 <div id="confirmation-message" class="bg-white border-2 border-yellow-400 p-8 rounded-[2rem] shadow-float text-center">
                     <div class="w-20 h-20 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center text-4xl mx-auto mb-6">⚠️</div>
@@ -842,6 +895,7 @@
                 selectSuvBtn: document.getElementById('select-suv-type'), 
                 backToVehicleBtn: document.getElementById('back-to-vehicle-btn'),
                 backToPackagesBtn: document.getElementById('back-to-packages-btn'),
+                backToDetailsBtn: document.getElementById('back-to-details-btn'),
                 packageSelectionContainer: document.getElementById('package-selection-container'),
                 sedanPackagesDisplay: document.getElementById('sedan-packages-display'), 
                 suvTruckPackagesDisplay: document.getElementById('suv-truck-packages-display'), 
@@ -851,6 +905,10 @@
                 fullDetailSwitcherDesc: document.getElementById('full-detail-switcher-desc'),
                 bookingFormSection: document.getElementById('booking-form-section'),
                 bookingForm: document.getElementById('booking-form'),
+                upsellsCheckoutSection: document.getElementById('upsells-checkout-section'),
+                upsellsSummaryPackage: document.getElementById('upsells-summary-package'),
+                upsellsSummaryVehicle: document.getElementById('upsells-summary-vehicle'),
+                upsellsSummaryDatetime: document.getElementById('upsells-summary-datetime'),
                 selectedPackageDisplay: document.getElementById('selected-package-display'),
                 selectedPackageTypeInput: document.getElementById('selected-package-type'),
                 selectedPackagePriceInput: document.getElementById('selected-package-price'),
@@ -858,12 +916,17 @@
                 fullDetailAddonsSection: document.getElementById('full-detail-addons-section'),
                 petHairRadios: document.querySelectorAll('input[name="pet_hair_choice"]'),
                 petHairYesRadio: document.getElementById('pet-hair-yes-radio'),
+                biohazardRadios: document.querySelectorAll('input[name="biohazard_choice"]'),
+                biohazardYesRadio: document.getElementById('biohazard-yes-radio'),
+                biohazardDropdownContainer: document.getElementById('biohazard-dropdown-container'),
+                biohazardCheckboxes: document.querySelectorAll('.biohazard-checkbox'),
                 addonCheckboxes: document.querySelectorAll('.addon-checkbox'),
                 autoNotesPreview: document.getElementById('auto-notes-preview'),
                 autoNotesList: document.getElementById('auto-notes-list'),
                 checkoutSummaryLines: document.getElementById('checkout-summary-lines'),
                 checkoutTotalDisplay: document.getElementById('checkout-total-display'),
                 confirmationTotalAmount: document.getElementById('confirmation-total-amount'),
+                continueToUpsellsBtn: document.getElementById('continue-to-upsells-btn'),
                 finalBookAppointmentBtn: document.getElementById('final-book-appointment-btn'),
                 confirmationSection: document.getElementById('confirmation-section'),
                 stickyBookNowBtn: document.getElementById('sticky-book-now-btn'), 
@@ -875,7 +938,9 @@
                 bookingTimeButtonsContainer: document.getElementById('booking-time-box'), 
                 selectedBookingDateInput: document.getElementById('selected-booking-date'),
                 selectedBookingTimeInput: document.getElementById('selected-booking-time'),
+                selectedBookingDisplayTimeInput: document.getElementById('selected-booking-display-time'),
                 bookingMessage: document.getElementById('booking-message'),
+                upsellsMessage: document.getElementById('upsells-message'),
                 promoInput: document.getElementById('promo-code-input'),
                 activatePromoBtn: document.getElementById('activate-promo-btn'),
                 timerBanner: document.getElementById('promo-timer-banner'),
@@ -1017,8 +1082,14 @@
             }
 
             function hideAllMajorSections() {
-                [elements.vehicleTypeSelection, elements.packageSelectionContainer, elements.bookingFormSection, elements.confirmationSection, elements.policyText]
-                    .forEach(el => el && (el.style.display = 'none'));
+                [
+                    elements.vehicleTypeSelection,
+                    elements.packageSelectionContainer,
+                    elements.bookingFormSection,
+                    elements.upsellsCheckoutSection,
+                    elements.confirmationSection,
+                    elements.policyText
+                ].forEach(el => el && (el.style.display = 'none'));
             }
 
             if (elements.stickyBookNowBtn) {
@@ -1040,6 +1111,13 @@
                 elements.packageSelectionContainer.style.display = 'block';
             });
 
+            elements.backToDetailsBtn.addEventListener('click', () => {
+                hideAllMajorSections();
+                elements.bookingFormSection.style.display = 'block';
+                elements.bookingForm.classList.remove('hidden');
+                setTimeout(() => elements.bookingFormSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+            });
+
             const handleVehicleClick = (type) => {
                 hideAllMajorSections();
                 elements.packageSelectionContainer.style.display = 'block';
@@ -1055,6 +1133,25 @@
                 btn.addEventListener('click', () => handleVehicleClick(types[i]));
             });
 
+            // Biohazard Yes / No conditional dropdown handler
+            function handleBiohazardToggle() {
+                if (elements.biohazardYesRadio && elements.biohazardYesRadio.checked) {
+                    elements.biohazardDropdownContainer.classList.remove('hidden');
+                } else {
+                    elements.biohazardDropdownContainer.classList.add('hidden');
+                    // Skip completely if No: uncheck any biohazard items
+                    elements.biohazardCheckboxes.forEach(cb => {
+                        cb.checked = false;
+                    });
+                }
+                elements.upsellsMessage.textContent = '';
+                updateCheckoutSummary();
+            }
+
+            elements.biohazardRadios.forEach(radio => {
+                radio.addEventListener('change', handleBiohazardToggle);
+            });
+
             function getSelectedAddonsState() {
                 const selectedAddons = [];
                 const requiredNotes = [];
@@ -1062,6 +1159,9 @@
 
                 elements.addonCheckboxes.forEach(cb => {
                     if (cb.classList.contains('full-detail-only-addon') && !isFullDetailActive()) {
+                        return;
+                    }
+                    if (cb.classList.contains('biohazard-checkbox') && !(elements.biohazardYesRadio && elements.biohazardYesRadio.checked)) {
                         return;
                     }
                     if (cb.checked) {
@@ -1134,7 +1234,10 @@
             }
 
             elements.addonCheckboxes.forEach(cb => {
-                cb.addEventListener('change', updateCheckoutSummary);
+                cb.addEventListener('change', () => {
+                    elements.upsellsMessage.textContent = '';
+                    updateCheckoutSummary();
+                });
             });
             elements.petHairRadios.forEach(radio => {
                 radio.addEventListener('change', updateCheckoutSummary);
@@ -1239,9 +1342,10 @@
                                     
                                     hiddenDateInput.value = data.date;
                                     hiddenTimeInput.value = slot.time;
+                                    elements.selectedBookingDisplayTimeInput.value = `${dateDisplay} at ${displayTime}`;
+                                    elements.bookingMessage.textContent = '';
                                     
                                     formToReveal.classList.remove('hidden');
-                                    configureAddonsVisibilityForPackage();
                                     setTimeout(() => formToReveal.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
                                 });
                                 
@@ -1286,6 +1390,7 @@
                 if (e.target.value.length === 5 && elements.bookingStartDateInput.value) {
                     elements.selectedBookingDateInput.value = '';
                     elements.selectedBookingTimeInput.value = '';
+                    elements.selectedBookingDisplayTimeInput.value = '';
                     elements.bookingForm.classList.add('hidden');
                     renderMultiDayTimeButtons(
                         elements.bookingTimeButtonsContainer, 
@@ -1301,6 +1406,7 @@
             elements.bookingStartDateInput.addEventListener('change', (e) => {
                 elements.selectedBookingDateInput.value = '';
                 elements.selectedBookingTimeInput.value = '';
+                elements.selectedBookingDisplayTimeInput.value = '';
                 elements.bookingForm.classList.add('hidden');
                 
                 if (elements.checkZipInput.value.length === 5) {
@@ -1331,7 +1437,6 @@
                     hideAllMajorSections();
                     elements.bookingFormSection.style.display = 'block';
                     elements.bookingForm.classList.add('hidden'); 
-                    configureAddonsVisibilityForPackage();
                     
                     const d = new Date();
                     const year = d.getFullYear();
@@ -1343,6 +1448,7 @@
                     elements.bookingStartDateInput.value = todayStr;
                     elements.selectedBookingDateInput.value = '';
                     elements.selectedBookingTimeInput.value = ''; 
+                    elements.selectedBookingDisplayTimeInput.value = '';
                     
                     if (elements.checkZipInput.value.length === 5) {
                         renderMultiDayTimeButtons(
@@ -1361,8 +1467,58 @@
                 }
             });
 
-            async function handleBooking(e, endpoint, messageEl, selectedDateInputId, selectedTimeInputId) { 
+            // Step 3 -> Step 5 (Separate Upsells Page): Require appointment time & all info first
+            elements.bookingForm.addEventListener('submit', (e) => {
                 e.preventDefault();
+                elements.bookingMessage.textContent = '';
+
+                if (!elements.checkZipInput.value || elements.checkZipInput.value.length < 5) {
+                    elements.bookingMessage.textContent = 'Please enter a valid 5-digit service zip code.';
+                    elements.checkZipInput.focus();
+                    return;
+                }
+
+                if (!elements.selectedBookingDateInput.value || !elements.selectedBookingTimeInput.value) {
+                    elements.bookingMessage.textContent = 'Please select an available appointment date and time first.';
+                    return;
+                }
+
+                if (!elements.bookingForm.checkValidity()) {
+                    elements.bookingForm.reportValidity();
+                    return;
+                }
+
+                // Populate appointment header on the Upsells page
+                const year = document.getElementById('vehicle_year').value.trim();
+                const make = document.getElementById('vehicle_make').value.trim();
+                const model = document.getElementById('vehicle_model').value.trim();
+                const name = document.getElementById('full_name').value.trim();
+
+                elements.upsellsSummaryPackage.textContent = `${elements.selectedPackageDisplay.textContent} (${elements.selectedVehicleTypeInput.value})`;
+                elements.upsellsSummaryVehicle.textContent = `${name} · ${year} ${make} ${model}`;
+                elements.upsellsSummaryDatetime.textContent = elements.selectedBookingDisplayTimeInput.value || `${elements.selectedBookingDateInput.value} ${elements.selectedBookingTimeInput.value}`;
+
+                // Show separate Upsells & Checkout page
+                hideAllMajorSections();
+                elements.upsellsCheckoutSection.style.display = 'block';
+                configureAddonsVisibilityForPackage();
+                handleBiohazardToggle();
+                setTimeout(() => elements.upsellsCheckoutSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+            });
+
+            // Final Booking Submission from the Upsells Page
+            async function submitFinalBooking() {
+                elements.upsellsMessage.textContent = '';
+
+                // Ensure at least one biohazard type is selected if user answered Yes
+                if (elements.biohazardYesRadio && elements.biohazardYesRadio.checked) {
+                    const anyBiohazardChecked = Array.from(elements.biohazardCheckboxes).some(cb => cb.checked);
+                    if (!anyBiohazardChecked) {
+                        elements.upsellsMessage.textContent = 'Please select the biohazard type(s) present, or choose "No" above.';
+                        return;
+                    }
+                }
+
                 const submitButton = elements.finalBookAppointmentBtn;
                 submitButton.disabled = true;
                 const origText = submitButton.innerHTML;
@@ -1398,8 +1554,8 @@
                         vehicle_year: document.getElementById('vehicle_year').value,
                         vehicle_make: document.getElementById('vehicle_make').value,
                         vehicle_model: document.getElementById('vehicle_model').value,
-                        date: document.getElementById(selectedDateInputId).value,
-                        time: document.getElementById(selectedTimeInputId).value,
+                        date: elements.selectedBookingDateInput.value,
+                        time: elements.selectedBookingTimeInput.value,
                         package_type: payloadPackageType,
                         package_price: totalAmount.toString(),
                         vehicle_type: document.getElementById('selected-vehicle-type').value,
@@ -1410,7 +1566,7 @@
                         deal_name: `${payloadPackageType} - ${document.getElementById('vehicle_make').value}`
                     };
 
-                    const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+                    const response = await fetch(`${API_BASE_URL}/public/appointment`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(payload)
@@ -1425,19 +1581,20 @@
                         elements.confirmationSection.style.display = 'block';
                         elements.policyText.style.display = 'block';
                         elements.payNowButton.onclick = () => window.open(paymentLink, '_blank');
+                        setTimeout(() => elements.confirmationSection.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
                     } else {
-                        messageEl.textContent = 'Booking failed. Please try again.';
+                        elements.upsellsMessage.textContent = 'Booking failed. Please try again.';
                         submitButton.disabled = false;
                         submitButton.innerHTML = origText;
                     }
                 } catch (error) {
-                    messageEl.textContent = 'Network error. Please try again.';
+                    elements.upsellsMessage.textContent = 'Network error. Please try again.';
                     submitButton.disabled = false;
                     submitButton.innerHTML = origText;
                 }
             }
 
-            elements.bookingForm.addEventListener('submit', (e) => handleBooking(e, '/public/appointment', elements.bookingMessage, 'selected-booking-date', 'selected-booking-time'));
+            elements.finalBookAppointmentBtn.addEventListener('click', submitFinalBooking);
         }
         document.addEventListener('DOMContentLoaded', initializeApp);
     </script>
