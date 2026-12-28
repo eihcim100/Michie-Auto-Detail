@@ -884,7 +884,9 @@
         };
 
         function initializeApp() {
-            const API_BASE_URL = 'https://michie-detailing-backend.onrender.com';
+            const API_BASE_URL = 'https://crm.michieauto.com';
+            const CALENDAR_BASE_URL = 'https://calendar.michieauto.com';
+            const NOTIFY_BASE_URL = 'https://notify.michieauto.com';
             const FULL_DETAIL_PRICE = 60;
             
             const elements = {
@@ -1248,7 +1250,7 @@
                 const message = `ACTION REQUIRED: Hi ${firstName}, it's Michie Auto Detail. Your ${bookingDetails.package_type} for the ${bookingDetails.vehicle_make} ${bookingDetails.vehicle_model} is PENDING. Payment is required IMMEDIATELY to secure your spot. Pay here: ${paymentLink} Questions? (405) 295-5189`;
 
                 try {
-                    await fetch('https://client-notifications.onrender.com/send-sms', {
+                    await fetch(`${NOTIFY_BASE_URL}/send-sms`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ to: bookingDetails.phone, message_body: message })
@@ -1288,8 +1290,11 @@
                 
                 try {
                     const promises = datesToFetch.map(date => 
-                        fetch(`https://calendar-system-l6vb.onrender.com/api/available_slots?date=${date}&zip_code=${zipCodeStr}`)
-                        .then(res => res.json())
+                        fetch(`${CALENDAR_BASE_URL}/api/available_slots?date=${encodeURIComponent(date)}&zip_code=${encodeURIComponent(zipCodeStr)}`)
+                        .then(res => {
+                            if (!res.ok) throw new Error(`Calendar API HTTP ${res.status}`);
+                            return res.json();
+                        })
                     );
                     
                     const results = await Promise.all(promises);
