@@ -649,7 +649,9 @@
         }
 
         function initializeApp() {
-            const API_BASE_URL = 'https://michie-detailing-admin.onrender.com';
+            const API_BASE_URL = 'https://crm.michieauto.com';
+            const CALENDAR_BASE_URL = 'https://calendar.michieauto.com';
+            const NOTIFY_BASE_URL = 'https://notify.michieauto.com';
             
             const elements = {
                 bookingFlowContainer: document.getElementById('booking-flow-container'),
@@ -803,7 +805,7 @@
                 const message = `ACTION REQUIRED: Hi ${firstName}, it's Michie Auto Detail. Your ${bookingDetails.package_type} for the ${bookingDetails.vehicle_make} ${bookingDetails.vehicle_model} is PENDING. Payment is required IMMEDIATELY to secure your spot. Pay here: ${paymentLink} Questions? (405) 295-5189`;
 
                 try {
-                    await fetch('https://client-notifications.onrender.com/send-sms', {
+                    await fetch(`${NOTIFY_BASE_URL}/send-sms`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ to: bookingDetails.phone, message_body: message })
