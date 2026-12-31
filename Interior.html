@@ -196,6 +196,44 @@
             display: flex;
             justify-content: center;
         }
+
+        /* Chatbot Typing Indicator & Scoped Input Styles */
+        @keyframes michieBounce {
+            0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+        .michie-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 9999px;
+            background-color: #2563eb;
+            display: inline-block;
+            animation: michieBounce 1.2s infinite ease-in-out;
+        }
+        .michie-dot:nth-child(2) { animation-delay: 0.15s; }
+        .michie-dot:nth-child(3) { animation-delay: 0.3s; }
+
+        #michie-chat-form #michie-chat-input {
+            width: auto;
+            padding: 0.5rem 0.875rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 9999px;
+            background-color: #f1f5f9;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        @media (min-width: 640px) {
+            #michie-chat-form #michie-chat-input {
+                padding: 0.625rem 1rem;
+                font-size: 0.875rem;
+            }
+        }
+        #michie-chat-form #michie-chat-input:focus {
+            background-color: #ffffff;
+            border-color: #2563eb;
+            box-shadow: none;
+        }
     </style>
 </head>
 <body class="antialiased selection:bg-brand-500 selection:text-white">
@@ -224,9 +262,16 @@
                     <h1 class="text-4xl md:text-6xl font-black tracking-tight leading-[1.1] mb-4">
                         The ultimate<br>interior reset.
                     </h1>
-                    <p class="text-slate-300 text-lg md:text-xl max-w-md font-medium leading-relaxed">
-                        Restore that fresh-off-the-lot feeling with our deep-cleaning interior &amp; full detailing packages.
-                    </p>
+                    <div class="mt-4 max-w-lg rounded-2xl overflow-hidden shadow-lg border border-white/10">
+                        <video
+                            src="https://res.cloudinary.com/dvrljjtdr/video/upload/v1798697326/gemini_generated_video_a9d6d6b9_kamfts.mp4"
+                            autoplay
+                            muted
+                            loop
+                            playsinline
+                            class="w-full h-auto block object-cover">
+                        </video>
+                    </div>
                 </div>
             </div>
 
@@ -311,7 +356,7 @@
                     <div class="pricing-card bg-white rounded-[2rem] p-8 shadow-glass border border-slate-100 flex flex-col hover:shadow-float transition-all">
                         <h4 class="text-2xl font-black text-slate-900 mb-2 package-card-title" data-base-title="Lvl 1">Interior Lvl 1</h4>
                         <p class="text-slate-500 font-medium mb-4">Essential Refresh</p>
-                        <p class="text-4xl font-black text-brand-600 mb-6" id="sedan-price-1" data-orig="240" data-vip="180">$240</p>
+                        <p class="text-4xl font-black text-brand-600 mb-6" id="sedan-price-1" data-orig="140" data-vip="100">$140</p>
                         
                         <div class="full-detail-unlocked">
                             <h5 class="font-black text-yellow-900 mb-2 text-sm uppercase tracking-wider">🎉 Unlocked: Free Outside!</h5>
@@ -333,15 +378,18 @@
                         </div>
 
                         <div class="flex-grow">
-                            <ul class="space-y-3 font-medium text-slate-600 text-sm">
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Deep vacuuming</li>
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Display &amp; controls wipe down</li>
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Interior window cleaning</li>
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Surface protectant for dash</li>
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Door jambs wipe down</li>
-                            </ul>
+                            <button type="button" class="see-whats-included-btn text-brand-600 font-bold bg-brand-50 w-full py-2 rounded-lg text-sm mb-4" data-target="sedan-level1-features">See what's included ⬇️</button>
+                            <div id="sedan-level1-features" class="feature-dropdown">
+                                <ul class="space-y-3 font-medium text-slate-600 text-sm">
+                                    <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Deep vacuuming</li>
+                                    <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Display &amp; controls wipe down</li>
+                                    <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Interior window cleaning</li>
+                                    <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Surface protectant for dash</li>
+                                    <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Door jambs wipe down</li>
+                                </ul>
+                            </div>
                         </div>
-                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 1" data-package-price="240">Select Level 1</button>
+                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 1" data-package-price="140">Select Level 1</button>
                     </div>
                     
                     <!-- Level 2 (Popular) -->
@@ -349,7 +397,7 @@
                         <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-500 text-white px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest shadow-glow">Most Popular</div>
                         <h4 class="text-2xl font-black text-slate-900 mb-2 mt-2 package-card-title" data-base-title="Lvl 2">Interior Lvl 2</h4>
                         <p class="text-slate-500 font-medium mb-4">Deep Clean &amp; Revive</p>
-                        <p class="text-4xl font-black text-brand-600 mb-6" id="sedan-price-2" data-orig="280" data-vip="240">$280</p>
+                        <p class="text-4xl font-black text-brand-600 mb-6" id="sedan-price-2" data-orig="220" data-vip="180">$220</p>
                         
                         <div class="full-detail-unlocked">
                             <h5 class="font-black text-yellow-900 mb-2 text-sm uppercase tracking-wider">🎉 Unlocked: Free Outside!</h5>
@@ -376,18 +424,18 @@
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Shampoo carpets and seats</li>
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Premium Leather treatment</li>
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Detailed Door jamb cleaning</li>
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Pet hair removal</li>
+                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Cupholder cleaning</li>
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Odor removal treatment</li>
                             </ul>
                         </div>
-                        <button class="select-package-btn w-full mt-8 bg-brand-600 text-white font-black py-4 rounded-xl hover:bg-brand-700 shadow-lg shadow-brand-500/30 transition-all hover:-translate-y-1" data-package-type="Interior Level 2" data-package-price="280">Select Level 2</button>
+                        <button class="select-package-btn w-full mt-8 bg-brand-600 text-white font-black py-4 rounded-xl hover:bg-brand-700 shadow-lg shadow-brand-500/30 transition-all hover:-translate-y-1" data-package-type="Interior Level 2" data-package-price="220">Select Level 2</button>
                     </div>
                     
                     <!-- Level 3 -->
                     <div class="pricing-card bg-white rounded-[2rem] p-8 shadow-glass border border-slate-100 flex flex-col hover:shadow-float transition-all">
                         <h4 class="text-2xl font-black text-slate-900 mb-2 package-card-title" data-base-title="Lvl 3">Interior Lvl 3</h4>
                         <p class="text-slate-500 font-medium mb-4">Ultimate Showroom</p>
-                        <p class="text-4xl font-black text-brand-600 mb-6" id="sedan-price-3" data-orig="380" data-vip="340">$380</p>
+                        <p class="text-4xl font-black text-brand-600 mb-6" id="sedan-price-3" data-orig="300" data-vip="260">$300</p>
 
                         <div class="full-detail-unlocked">
                             <h5 class="font-black text-yellow-900 mb-2 text-sm uppercase tracking-wider">🎉 Unlocked: Free Outside!</h5>
@@ -421,7 +469,7 @@
                                 </ul>
                             </div>
                         </div>
-                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 3" data-package-price="380">Select Level 3</button>
+                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 3" data-package-price="300">Select Level 3</button>
                     </div>
                 </div>
 
@@ -431,7 +479,7 @@
                     <div class="pricing-card bg-white rounded-[2rem] p-8 shadow-glass border border-slate-100 flex flex-col hover:shadow-float transition-all">
                         <h4 class="text-2xl font-black text-slate-900 mb-2 package-card-title" data-base-title="Lvl 1">Interior Lvl 1</h4>
                         <p class="text-slate-500 font-medium mb-4">Essential Refresh</p>
-                        <p class="text-4xl font-black text-brand-600 mb-6" id="suv-price-1" data-orig="280" data-vip="240">$280</p>
+                        <p class="text-4xl font-black text-brand-600 mb-6" id="suv-price-1" data-orig="180" data-vip="140">$180</p>
                         
                         <div class="full-detail-unlocked">
                             <h5 class="font-black text-yellow-900 mb-2 text-sm uppercase tracking-wider">🎉 Unlocked: Free Outside!</h5>
@@ -453,15 +501,18 @@
                         </div>
 
                         <div class="flex-grow">
-                            <ul class="space-y-3 font-medium text-slate-600 text-sm">
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Deep vacuuming</li>
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Display &amp; controls wipe down</li>
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Interior window cleaning</li>
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Surface protectant for dash</li>
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Door jambs wipe down</li>
-                            </ul>
+                            <button type="button" class="see-whats-included-btn text-brand-600 font-bold bg-brand-50 w-full py-2 rounded-lg text-sm mb-4" data-target="suv-truck-level1-features">See what's included ⬇️</button>
+                            <div id="suv-truck-level1-features" class="feature-dropdown">
+                                <ul class="space-y-3 font-medium text-slate-600 text-sm">
+                                    <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Deep vacuuming</li>
+                                    <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Display &amp; controls wipe down</li>
+                                    <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Interior window cleaning</li>
+                                    <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Surface protectant for dash</li>
+                                    <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Door jambs wipe down</li>
+                                </ul>
+                            </div>
                         </div>
-                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 1" data-package-price="280">Select Level 1</button>
+                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 1" data-package-price="180">Select Level 1</button>
                     </div>
                     
                     <!-- Level 2 (Popular) -->
@@ -469,7 +520,7 @@
                         <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-500 text-white px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest shadow-glow">Most Popular</div>
                         <h4 class="text-2xl font-black text-slate-900 mb-2 mt-2 package-card-title" data-base-title="Lvl 2">Interior Lvl 2</h4>
                         <p class="text-slate-500 font-medium mb-4">Deep Clean &amp; Revive</p>
-                        <p class="text-4xl font-black text-brand-600 mb-6" id="suv-price-2" data-orig="340" data-vip="280">$340</p>
+                        <p class="text-4xl font-black text-brand-600 mb-6" id="suv-price-2" data-orig="260" data-vip="220">$260</p>
 
                         <div class="full-detail-unlocked">
                             <h5 class="font-black text-yellow-900 mb-2 text-sm uppercase tracking-wider">🎉 Unlocked: Free Outside!</h5>
@@ -496,18 +547,18 @@
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Shampoo carpets and seats</li>
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Premium Leather treatment</li>
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Detailed Door jamb cleaning</li>
-                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Pet hair removal</li>
+                                <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Cupholder cleaning</li>
                                 <li class="flex items-start gap-2"><span class="text-brand-500 shrink-0">✨</span> Odor removal treatment</li>
                             </ul>
                         </div>
-                        <button class="select-package-btn w-full mt-8 bg-brand-600 text-white font-black py-4 rounded-xl hover:bg-brand-700 shadow-lg shadow-brand-500/30 transition-all hover:-translate-y-1" data-package-type="Interior Level 2" data-package-price="340">Select Level 2</button>
+                        <button class="select-package-btn w-full mt-8 bg-brand-600 text-white font-black py-4 rounded-xl hover:bg-brand-700 shadow-lg shadow-brand-500/30 transition-all hover:-translate-y-1" data-package-type="Interior Level 2" data-package-price="260">Select Level 2</button>
                     </div>
                     
                     <!-- Level 3 -->
                     <div class="pricing-card bg-white rounded-[2rem] p-8 shadow-glass border border-slate-100 flex flex-col hover:shadow-float transition-all">
                         <h4 class="text-2xl font-black text-slate-900 mb-2 package-card-title" data-base-title="Lvl 3">Interior Lvl 3</h4>
                         <p class="text-slate-500 font-medium mb-4">Ultimate Showroom</p>
-                        <p class="text-4xl font-black text-brand-600 mb-6" id="suv-price-3" data-orig="440" data-vip="380">$440</p>
+                        <p class="text-4xl font-black text-brand-600 mb-6" id="suv-price-3" data-orig="340" data-vip="300">$340</p>
 
                         <div class="full-detail-unlocked">
                             <h5 class="font-black text-yellow-900 mb-2 text-sm uppercase tracking-wider">🎉 Unlocked: Free Outside!</h5>
@@ -541,7 +592,7 @@
                                 </ul>
                             </div>
                         </div>
-                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 3" data-package-price="440">Select Level 3</button>
+                        <button class="select-package-btn w-full mt-8 bg-slate-100 text-slate-900 font-black py-4 rounded-xl hover:bg-slate-200 transition-colors" data-package-type="Interior Level 3" data-package-price="340">Select Level 3</button>
                     </div>
                 </div>
             </div>
@@ -863,6 +914,53 @@
             <span>Start Booking</span>
             <span>👉</span>
         </button>
+    </div>
+
+    <!-- Floating Chat with Sarah Button -->
+    <button id="michie-chat-btn" type="button" aria-label="Chat with Sarah" style="bottom: calc(96px + env(safe-area-inset-bottom));" class="fixed right-4 z-[10000] bg-slate-900 hover:bg-slate-800 text-white px-4 py-3 rounded-full font-black text-xs uppercase tracking-widest flex items-center gap-2 shadow-float border border-white/15 transition-all active:scale-95 cursor-pointer">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+        <span>Chat Now</span>
+    </button>
+
+    <!-- Friendly Minimizable Sarah Live Chat Box -->
+    <div id="michie-chat-box" role="dialog" aria-label="Chat with Sarah" style="bottom: calc(96px + env(safe-area-inset-bottom));" class="hidden fixed right-4 z-[10001] w-[360px] max-w-[calc(100vw-32px)] h-[62dvh] sm:h-[490px] max-h-[calc(100dvh-130px)] sm:max-h-[calc(100vh-140px)] bg-white border-2 border-slate-200 rounded-[2rem] shadow-[0_24px_60px_-12px_rgba(15,23,42,0.35)] flex-col overflow-hidden">
+        <!-- Friendly Header with Minimize Button -->
+        <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-4 py-3 sm:px-5 sm:py-3.5 flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-3">
+                <div class="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white text-blue-600 flex items-center justify-center font-black text-sm sm:text-base shadow-sm">
+                    S
+                    <span class="absolute bottom-0 right-0 w-2.5 h-2.5 sm:w-3 sm:h-3 bg-emerald-400 border-2 border-blue-600 rounded-full"></span>
+                </div>
+                <div>
+                    <div class="font-black text-sm tracking-wide leading-tight">Sarah</div>
+                    <div class="text-[11px] font-semibold text-blue-100 leading-tight">Michie Auto Detailing &bull; Online</div>
+                </div>
+            </div>
+            <button id="michie-chat-minimize" type="button" title="Minimize chat" aria-label="Minimize chat" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors active:scale-95">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+            </button>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="michie-chat-messages" class="flex-1 min-h-0 overflow-y-auto p-3 sm:p-4 space-y-3 bg-slate-50">
+            <div id="michie-chat-empty" class="bg-white border border-blue-100 rounded-2xl p-3 sm:p-4 text-center shadow-sm space-y-2.5 sm:space-y-3 my-2">
+                <p class="text-sm font-extrabold text-slate-900">Hey there! 👋 Have a question?</p>
+                <p class="text-xs font-semibold text-slate-600 leading-relaxed">Ask me about pricing, what's included in each package, or our $100 deposit option!</p>
+                <div class="flex flex-wrap justify-center gap-1.5 pt-1">
+                    <button type="button" data-quick="What is included in your detailing packages?" class="michie-quick-chip bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-bold px-3 py-1.5 rounded-full transition-colors">Package details?</button>
+                    <button type="button" data-quick="How does mobile driveway detailing work?" class="michie-quick-chip bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-bold px-3 py-1.5 rounded-full transition-colors">Mobile driveway service?</button>
+                    <button type="button" data-quick="Do you offer a deposit option?" class="michie-quick-chip bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-[11px] font-bold px-3 py-1.5 rounded-full transition-colors">$100 Deposit option</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Bar -->
+        <form id="michie-chat-form" class="p-2.5 sm:p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0">
+            <input id="michie-chat-input" type="text" placeholder="Ask Sarah anything..." maxlength="1000" autocomplete="off" required class="flex-1 bg-slate-100 focus:bg-white border border-slate-200 focus:border-blue-600 rounded-full px-3.5 py-2 sm:px-4 sm:py-2.5 text-base sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 outline-none transition-colors">
+            <button id="michie-chat-send" type="submit" aria-label="Send message" class="w-10 h-10 shrink-0 rounded-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white flex items-center justify-center shadow-md transition-all active:scale-95">
+                <svg class="w-4 h-4 translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+        </form>
     </div>
 
     <script>
@@ -1602,6 +1700,286 @@
             elements.finalBookAppointmentBtn.addEventListener('click', submitFinalBooking);
         }
         document.addEventListener('DOMContentLoaded', initializeApp);
+    </script>
+
+    <!-- Sarah Live Chat Widget (from Index 47) -->
+    <script>
+    (function () {
+        const CHAT_API_BASE = (
+            window.location.hostname === "quote.michieauto.com" ||
+            window.location.hostname === "localhost" ||
+            window.location.hostname === "127.0.0.1"
+        ) ? "" : "https://quote.michieauto.com";
+
+        const btn = document.getElementById("michie-chat-btn");
+        const box = document.getElementById("michie-chat-box");
+        const minBtn = document.getElementById("michie-chat-minimize");
+        const msgs = document.getElementById("michie-chat-messages");
+        const emptyHint = document.getElementById("michie-chat-empty");
+        const form = document.getElementById("michie-chat-form");
+        const input = document.getElementById("michie-chat-input");
+        const sendBtn = document.getElementById("michie-chat-send");
+        const stickyFooter = document.getElementById("sticky-book-now-footer");
+        const phoneInput = document.getElementById("phone");
+
+        let lastWindowWidth = window.innerWidth;
+        let baselineViewportHeight = window.visualViewport
+            ? window.visualViewport.height
+            : window.innerHeight;
+
+        function getBaseBottomCss() {
+            const isFooterVisible = stickyFooter && stickyFooter.style.display !== "none";
+            return isFooterVisible
+                ? "calc(96px + env(safe-area-inset-bottom))"
+                : "calc(20px + env(safe-area-inset-bottom))";
+        }
+
+        function syncButtonPosition() {
+            if (!btn) return;
+            btn.style.bottom = getBaseBottomCss();
+        }
+
+        function resetChatLayout() {
+            const baseBottom = getBaseBottomCss();
+            box.style.top = "";
+            box.style.height = "";
+            box.style.maxHeight = "";
+            box.style.bottom = baseBottom;
+            syncButtonPosition();
+        }
+
+        function syncChatViewport() {
+            syncButtonPosition();
+
+            if (window.innerWidth !== lastWindowWidth) {
+                lastWindowWidth = window.innerWidth;
+                baselineViewportHeight = window.visualViewport
+                    ? window.visualViewport.height
+                    : window.innerHeight;
+            }
+
+            if (box.classList.contains("hidden") || window.innerWidth >= 640) {
+                resetChatLayout();
+                return;
+            }
+
+            const vv = window.visualViewport;
+            const currentHeight = vv ? vv.height : window.innerHeight;
+            const offsetTop = vv ? vv.offsetTop : 0;
+
+            if (document.activeElement !== input && currentHeight > baselineViewportHeight) {
+                baselineViewportHeight = currentHeight;
+            }
+
+            const isKeyboardOpen = currentHeight < baselineViewportHeight - 100;
+
+            if (isKeyboardOpen) {
+                const pad = 8;
+                const availHeight = Math.max(220, Math.floor(currentHeight - pad * 2));
+                box.style.top = Math.max(0, Math.floor(offsetTop + pad)) + "px";
+                box.style.height = availHeight + "px";
+                box.style.maxHeight = availHeight + "px";
+                box.style.bottom = "auto";
+                msgs.scrollTop = msgs.scrollHeight;
+            } else {
+                resetChatLayout();
+            }
+        }
+
+        if (stickyFooter && typeof MutationObserver !== "undefined") {
+            const observer = new MutationObserver(syncChatViewport);
+            observer.observe(stickyFooter, { attributes: true, attributeFilter: ["style", "class"] });
+        }
+
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener("resize", syncChatViewport);
+            window.visualViewport.addEventListener("scroll", syncChatViewport);
+        }
+        window.addEventListener("resize", syncChatViewport);
+        window.addEventListener("orientationchange", () => {
+            setTimeout(() => {
+                baselineViewportHeight = window.visualViewport
+                    ? window.visualViewport.height
+                    : window.innerHeight;
+                syncChatViewport();
+            }, 150);
+        });
+        input.addEventListener("focus", () => {
+            setTimeout(syncChatViewport, 100);
+            setTimeout(syncChatViewport, 300);
+        });
+        input.addEventListener("blur", () => {
+            setTimeout(syncChatViewport, 100);
+        });
+
+        let sessionId = null;
+        try {
+            sessionId = localStorage.getItem("michie_chat_session");
+        } catch (_) {}
+        if (!sessionId) {
+            sessionId = (window.crypto && crypto.randomUUID)
+                ? crypto.randomUUID()
+                : "web_" + Date.now() + "_" + Math.random().toString(36).slice(2, 10);
+            try {
+                localStorage.setItem("michie_chat_session", sessionId);
+            } catch (_) {}
+        }
+
+        let dynamicQuoteId = new URLSearchParams(window.location.search).get("quote_id") || null;
+        let dynamicPhone = null;
+        let historyLoaded = false;
+
+        if (phoneInput) {
+            phoneInput.addEventListener("change", () => {
+                const digits = phoneInput.value.replace(/\D/g, "");
+                if (digits.length >= 10) {
+                    dynamicPhone = digits.length === 10 ? `+1${digits}` : `+${digits}`;
+                }
+            });
+        }
+
+        window.MichieChat = {
+            setContext: ({ quoteId, phone } = {}) => {
+                if (quoteId) dynamicQuoteId = quoteId;
+                if (phone) dynamicPhone = phone;
+            },
+            open: () => openChat(),
+            minimize: () => minimizeChat()
+        };
+
+        function linkifySafe(text) {
+            const div = document.createElement("div");
+            div.textContent = text;
+            return div.innerHTML.replace(
+                /(https?:\/\/[^\s<]+)/g,
+                '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline font-bold">$1</a>'
+            );
+        }
+
+        function addMessage(text, isUser) {
+            if (emptyHint && emptyHint.parentNode) emptyHint.remove();
+            const wrap = document.createElement("div");
+            wrap.className = isUser ? "flex justify-end" : "flex justify-start";
+
+            const bubble = document.createElement("div");
+            bubble.className = isUser
+                ? "max-w-[85%] bg-blue-600 text-white px-4 py-2.5 rounded-2xl rounded-br-sm text-sm font-semibold leading-relaxed shadow-sm whitespace-pre-wrap break-words"
+                : "max-w-[85%] bg-white text-slate-800 border border-slate-200 px-4 py-2.5 rounded-2xl rounded-bl-sm text-sm font-semibold leading-relaxed shadow-sm whitespace-pre-wrap break-words";
+
+            if (isUser) {
+                bubble.textContent = text;
+            } else {
+                bubble.innerHTML = linkifySafe(text);
+            }
+
+            wrap.appendChild(bubble);
+            msgs.appendChild(wrap);
+            msgs.scrollTop = msgs.scrollHeight;
+            return bubble;
+        }
+
+        function addTypingIndicator() {
+            if (emptyHint && emptyHint.parentNode) emptyHint.remove();
+            const wrap = document.createElement("div");
+            wrap.className = "flex justify-start";
+            const bubble = document.createElement("div");
+            bubble.className = "bg-white border border-slate-200 px-4 py-3 rounded-2xl rounded-bl-sm shadow-sm flex items-center gap-1.5";
+            bubble.innerHTML = '<span class="michie-dot"></span><span class="michie-dot"></span><span class="michie-dot"></span>';
+            wrap.appendChild(bubble);
+            msgs.appendChild(wrap);
+            msgs.scrollTop = msgs.scrollHeight;
+            return { wrap, bubble };
+        }
+
+        async function loadHistory() {
+            if (historyLoaded) return;
+            historyLoaded = true;
+            try {
+                const res = await fetch(`${CHAT_API_BASE}/api/chat/history?session_id=${encodeURIComponent(sessionId)}`);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (Array.isArray(data.messages) && data.messages.length > 0) {
+                    data.messages.forEach(m => addMessage(m.body, m.sender === "Customer"));
+                }
+            } catch (_) {}
+        }
+
+        function openChat() {
+            box.classList.remove("hidden");
+            box.classList.add("flex");
+            btn.classList.add("hidden");
+            loadHistory();
+            syncChatViewport();
+            setTimeout(() => {
+                input.focus();
+                msgs.scrollTop = msgs.scrollHeight;
+            }, 50);
+        }
+
+        function minimizeChat() {
+            input.blur();
+            box.classList.add("hidden");
+            box.classList.remove("flex");
+            btn.classList.remove("hidden");
+            resetChatLayout();
+        }
+
+        async function sendText(text) {
+            if (!text) return;
+            sendBtn.disabled = true;
+            addMessage(text, true);
+            const typing = addTypingIndicator();
+
+            try {
+                const res = await fetch(`${CHAT_API_BASE}/api/chat`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                        message: text,
+                        session_id: sessionId,
+                        quote_id: dynamicQuoteId,
+                        phone: dynamicPhone,
+                        current_path: window.location.pathname
+                    })
+                });
+                const data = await res.json();
+                typing.bubble.className = "max-w-[85%] bg-white text-slate-800 border border-slate-200 px-4 py-2.5 rounded-2xl rounded-bl-sm text-sm font-semibold leading-relaxed shadow-sm whitespace-pre-wrap break-words";
+                typing.bubble.innerHTML = linkifySafe(data.reply || data.error || "Sorry, something went wrong.");
+            } catch (_) {
+                typing.bubble.className = "max-w-[85%] bg-white text-slate-800 border border-slate-200 px-4 py-2.5 rounded-2xl rounded-bl-sm text-sm font-semibold leading-relaxed shadow-sm";
+                typing.bubble.textContent = "Connection error. Please call us at (405) 295-5189.";
+            } finally {
+                msgs.scrollTop = msgs.scrollHeight;
+                sendBtn.disabled = false;
+                input.focus();
+            }
+        }
+
+        btn.addEventListener("click", () => {
+            if (box.classList.contains("hidden")) {
+                openChat();
+            } else {
+                minimizeChat();
+            }
+        });
+        minBtn.addEventListener("click", minimizeChat);
+
+        document.querySelectorAll(".michie-quick-chip").forEach(chip => {
+            chip.addEventListener("click", () => {
+                sendText(chip.getAttribute("data-quick"));
+            });
+        });
+
+        form.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const text = input.value.trim();
+            if (!text) return;
+            input.value = "";
+            sendText(text);
+        });
+
+        syncButtonPosition();
+    })();
     </script>
     <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyB133ISKHPtat18iloHDlqm2QHBv133sOk&libraries=places&callback=initBookingPage" async defer></script>
 </body>
