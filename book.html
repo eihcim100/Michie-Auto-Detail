@@ -254,43 +254,24 @@
             box-shadow: none;
         }
 
-        /* Simplified Switch Styles */
-        .switch-toggle {
-            position: relative;
-            display: inline-flex;
-            background-color: #e2e8f0;
-            padding: 0.25rem;
-            border-radius: 9999px;
-            cursor: pointer;
-            user-select: none;
-        }
-        .switch-toggle .switch-btn {
-            position: relative;
-            z-index: 2;
-            padding: 0.5rem 1.25rem;
-            border-radius: 9999px;
-            font-weight: 700;
-            font-size: 0.875rem;
-            transition: color 0.3s ease;
-            color: #64748b;
-        }
-        .switch-toggle .switch-btn.active {
-            color: #0f172a;
-        }
+        /* Refined Toggle Switch */
         .switch-toggle .switch-slider {
             position: absolute;
-            top: 0.25rem;
-            left: 0.25rem;
-            bottom: 0.25rem;
-            right: 50%;
+            top: 4px;
+            left: 4px;
+            bottom: 4px;
+            width: calc(50% - 4px);
             background-color: #ffffff;
             border-radius: 9999px;
             z-index: 1;
-            box-shadow: 0 2px 8px -1px rgba(0,0,0,0.1), 0 1px 3px 0 rgba(0,0,0,0.06);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .switch-toggle.switched .switch-slider {
             transform: translateX(100%);
+        }
+        .switch-toggle button {
+            transition: color 0.3s ease;
         }
 
         /* Animated Emojis */
@@ -407,11 +388,11 @@
                         <h2 class="text-2xl font-black text-slate-900 tracking-tight">2. Select a Package</h2>
                     </div>
                     
-                    <!-- Simplified Switch -->
-                    <div id="service-scope-switch" class="switch-toggle" role="radiogroup" aria-label="Service Scope">
+                    <!-- Refined Switch Toggle (Default OFF = Interior) -->
+                    <div id="service-scope-switch" class="switch-toggle relative inline-flex items-center p-1 bg-slate-100 rounded-full border border-slate-200 cursor-pointer user-select-none w-[240px] h-[44px]" role="radiogroup" aria-label="Service Scope">
                         <div class="switch-slider"></div>
-                        <button type="button" id="toggle-inside-only" class="switch-btn active" role="radio" aria-checked="true">Inside Only</button>
-                        <button type="button" id="toggle-full-detail" class="switch-btn" role="radio" aria-checked="false">Full Detail</button>
+                        <button type="button" id="toggle-inside-only" class="relative z-10 w-1/2 h-full text-center text-sm font-bold text-slate-900" role="radio" aria-checked="true">Inside Only</button>
+                        <button type="button" id="toggle-full-detail" class="relative z-10 w-1/2 h-full text-center text-sm font-bold text-slate-500" role="radio" aria-checked="false">Full Detail</button>
                     </div>
                 </div>
 
@@ -419,7 +400,7 @@
                 <p id="full-detail-switcher-desc" class="hidden"></p>
                 <span id="full-detail-badge-price" class="hidden"></span>
 
-                <!-- Packages Grid (More Compact, Highlights On Click) -->
+                <!-- Packages Grid (Highlights On Click) -->
                 <div id="sedan-packages-display" class="grid grid-cols-1 md:grid-cols-3 gap-4 hidden">
                     <!-- Level 1 -->
                     <div class="pricing-card group bg-white rounded-[1.5rem] p-5 border border-slate-200 flex flex-col hover:border-brand-300 hover:shadow-float shadow-sm relative" data-level="1">
@@ -772,7 +753,7 @@
                     <button type="submit" id="continue-to-upsells-btn" class="w-full bg-slate-900 text-white font-black py-4 rounded-2xl text-lg hover:bg-slate-800 hover:shadow-float transition-all hover:-translate-y-1">
                         Continue to Upgrades &amp; Checkout →
                     </button>
-                    <p id="booking-message" class="text-center font-bold text-red-500 mt-2"></p>
+                    <p id="booking-message" class="text-center font-bold text-red-500 mt-2 text-sm"></p>
                 </form>
             </div>
 
@@ -971,7 +952,7 @@
 
         </div>
 
-        <!-- Modern Promo Input (Moved to Very Bottom of main) -->
+        <!-- Modern Promo Input (At Very Bottom of main) -->
         <div id="bottom-promo-container" class="mt-12 max-w-sm mx-auto animate-fade-in-up">
             <div class="flex items-center bg-white p-2 rounded-2xl shadow-sm border border-slate-200 focus-within:ring-2 focus-within:ring-brand-500 focus-within:border-brand-500 transition-all w-full">
                 <span class="pl-2 text-slate-400 text-sm">🎟️</span>
@@ -985,7 +966,7 @@
     <div id="sticky-book-now-footer" class="sticky-book-now-footer">
         <div class="w-full max-w-lg grid grid-cols-2 gap-3">
             <button id="michie-footer-chat-btn" type="button" aria-label="Live Chat with Sarah" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-black py-3 px-3 rounded-2xl shadow-float hover:scale-[1.02] transition-transform text-sm sm:text-base flex items-center justify-center gap-1.5 cursor-pointer">
-                <!-- Continuous Typing Indicator on Live Chat -->
+                <!-- Continuous Typing Indicator on Sticky Live Chat -->
                 <div class="btn-typing-indicator inline-flex items-center gap-1 shrink-0">
                     <span class="michie-dot"></span>
                     <span class="michie-dot"></span>
@@ -995,18 +976,14 @@
             </button>
             <button id="sticky-book-now-btn" type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 px-3 rounded-2xl shadow-float hover:scale-[1.02] transition-transform text-sm sm:text-base flex items-center justify-center gap-1.5 cursor-pointer">
                 <span>View Pricing</span>
-                <span>👉</span>
+                <span></span>
             </button>
         </div>
     </div>
 
-    <!-- Floating Live Chat Pill (Shown only on Steps 2+ after sticky footer hides) -->
-    <button id="michie-chat-btn" type="button" aria-label="Live Chat with Sarah" style="bottom: calc(20px + env(safe-area-inset-bottom));" class="hidden fixed right-4 z-[10000] bg-slate-900 hover:bg-slate-800 text-white px-3 py-2.5 rounded-full font-black text-xs uppercase tracking-widest items-center gap-1.5 shadow-float border border-white/15 transition-all active:scale-95 cursor-pointer">
-        <div class="btn-typing-indicator inline-flex items-center gap-1 shrink-0">
-            <span class="michie-dot"></span>
-            <span class="michie-dot"></span>
-            <span class="michie-dot"></span>
-        </div>
+    <!-- Floating Live Chat Pill (During Booking Process: Blue, simple pulse dot, NO Typing indicator) -->
+    <button id="michie-chat-btn" type="button" aria-label="Live Chat with Sarah" style="bottom: calc(20px + env(safe-area-inset-bottom));" class="hidden fixed right-4 z-[10000] bg-blue-600 hover:bg-blue-700 text-white px-4 py-3 rounded-full font-black text-xs uppercase tracking-widest items-center gap-2 shadow-float border border-white/15 transition-all active:scale-95 cursor-pointer">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
         <span>Live Chat</span>
     </button>
 
@@ -1149,14 +1126,23 @@
                 const extraFullDetailFee = (isFullDetailSelected && !isFullDetailPromoActive) ? FULL_DETAIL_PRICE : 0;
                 const fullDetailActive = isFullDetailActive();
 
+                // Switch Animation & Color State (Default OFF = Interior)
                 if (fullDetailActive) {
-                    elements.toggleFullDetailBtn.classList.add('active');
-                    elements.toggleInsideOnlyBtn.classList.remove('active');
+                    elements.toggleFullDetailBtn.setAttribute('aria-checked', 'true');
+                    elements.toggleInsideOnlyBtn.setAttribute('aria-checked', 'false');
                     elements.serviceScopeSwitch.classList.add('switched');
+                    elements.toggleFullDetailBtn.classList.add('text-slate-900');
+                    elements.toggleFullDetailBtn.classList.remove('text-slate-500');
+                    elements.toggleInsideOnlyBtn.classList.add('text-slate-500');
+                    elements.toggleInsideOnlyBtn.classList.remove('text-slate-900');
                 } else {
-                    elements.toggleInsideOnlyBtn.classList.add('active');
-                    elements.toggleFullDetailBtn.classList.remove('active');
+                    elements.toggleInsideOnlyBtn.setAttribute('aria-checked', 'true');
+                    elements.toggleFullDetailBtn.setAttribute('aria-checked', 'false');
                     elements.serviceScopeSwitch.classList.remove('switched');
+                    elements.toggleInsideOnlyBtn.classList.add('text-slate-900');
+                    elements.toggleInsideOnlyBtn.classList.remove('text-slate-500');
+                    elements.toggleFullDetailBtn.classList.add('text-slate-500');
+                    elements.toggleFullDetailBtn.classList.remove('text-slate-900');
                 }
 
                 if (isFullDetailPromoActive) {
